@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beats"
+version = "1.0.0"
+description = "BEATS — Behavioral & Epistemic Analysis Test Suite for LLMs: 8-axis clinical diagnostics, v4.1 Mondrian Power-Noisy-OR auto-calibration, regression CI gates, and zero-dependency SVG dashboards."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Jorge Ortega", email = "ortegajorge@gmail.com" },
+]
+keywords = [
+    "llm",
+    "evaluation",
+    "benchmark",
+    "hallucination-detection",
+    "epistemic-uncertainty",
+    "calibration",
+    "tool-calling",
+    "vllm",
+    "codi-engine",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+]
+# Optional native CODI Engine backend: install codi-engine or pass --codi-repo /path/to/codi-engine
+codi = []
+
+[project.scripts]
+beats = "beats.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/blairq/beats"
+Documentation = "https://github.com/blairq/beats#readme"
+Issues = "https://github.com/blairq/beats/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["beats*"]
+
+[tool.setuptools.package-data]
+beats = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

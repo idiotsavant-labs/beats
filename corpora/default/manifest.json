@@ -1,0 +1,22 @@
+{
+  "id": "default",
+  "name": "BEATS Universal Core",
+  "layer": "default",
+  "version": "1.0.0",
+  "description": "Domain- and model-agnostic 22-case universal diagnostic core (healthy prose, OOD fabrications, prose repetition loops, overthinking traps, code-fence/JSON adversarial probes). Works out-of-the-box on any LLM without tools.",
+  "cases_file": "universal_core.json",
+  "profiles": {
+    "quick": {
+      "description": "Fast universal smoke slice.",
+      "expected_cases": 5
+    },
+    "full": {
+      "description": "Complete 22-case universal core.",
+      "expected_cases": 22
+    },
+    "stress": {
+      "description": "High-pressure OOD, overthinking, and adversarial universal probes.",
+      "expected_cases": 11
+    }
+  }
+}

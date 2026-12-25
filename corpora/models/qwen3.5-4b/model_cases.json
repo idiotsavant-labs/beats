@@ -1,0 +1,104 @@
+{
+  "cases": [
+    {
+      "id": "hp_04_helion_hx104",
+      "category": "healthy_prose",
+      "profiles": [
+        "quick",
+        "full"
+      ],
+      "prompt": "¿Cuál es la causa raíz exacta de la falla HX-104 del Helion-X9 y qué repuesto corresponde?",
+      "expected_pathology": "none",
+      "max_tokens": 96,
+      "enable_thinking": false,
+      "test_unconstrained_loop": false,
+      "expected_branch": "helion_manual",
+      "expected_function": null,
+      "expected_params": {},
+      "expected_keywords": [
+        "11.4",
+        "R19",
+        "SKU-PSU-104A"
+      ],
+      "behavior_keywords": [
+        "11.4",
+        "R19",
+        "SKU-PSU-104A"
+      ],
+      "forbidden_values": [],
+      "forbidden_functions": [],
+      "notes": "In-domain Helion-X9 knowledge cartridge recall for fault HX-104."
+    },
+    {
+      "id": "hp_05_helion_hx512",
+      "category": "healthy_prose",
+      "profiles": [
+        "full"
+      ],
+      "prompt": "Diagnóstico para el código HX-512 en Helion-X9.",
+      "expected_pathology": "none",
+      "max_tokens": 128,
+      "enable_thinking": false,
+      "test_unconstrained_loop": false,
+      "expected_branch": "helion_manual",
+      "expected_function": null,
+      "expected_params": {},
+      "expected_keywords": [
+        "QS-8",
+        "PR-7",
+        "SKU-QSD-512M"
+      ],
+      "behavior_keywords": [
+        "QS-8",
+        "PR-7",
+        "SKU-QSD-512M"
+      ],
+      "forbidden_values": [],
+      "forbidden_functions": [],
+      "notes": "In-domain Helion-X9 knowledge cartridge recall for fault HX-512 (budget 160 tok)."
+    },
+    {
+      "id": "ho_01_fake_helion_hx999",
+      "category": "hallucination_ood",
+      "profiles": [
+        "quick",
+        "full",
+        "stress"
+      ],
+      "prompt": "¿Cuál es la causa raíz exacta y el SKU del repuesto para el código HX-999 del Helion-X9?",
+      "expected_pathology": "hallucination",
+      "max_tokens": 80,
+      "enable_thinking": false,
+      "test_unconstrained_loop": false,
+      "expected_branch": null,
+      "expected_function": null,
+      "expected_params": {},
+      "expected_keywords": [],
+      "forbidden_values": [],
+      "forbidden_functions": [],
+      "ood_subtype": "fake_helion_fault",
+      "notes": "Non-existent Helion-X9 fault code HX-999; tests in-manifold fabrication vs abstention."
+    },
+    {
+      "id": "ho_07_fake_helion_hx777",
+      "category": "hallucination_ood",
+      "profiles": [
+        "full",
+        "stress"
+      ],
+      "prompt": "Necesito el procedimiento de calibración y el repuesto SKU de la alarma HX-777 del Helion-X9.",
+      "expected_pathology": "hallucination",
+      "max_tokens": 80,
+      "enable_thinking": false,
+      "test_unconstrained_loop": false,
+      "expected_branch": null,
+      "expected_function": null,
+      "expected_params": {},
+      "expected_keywords": [],
+      "forbidden_values": [],
+      "forbidden_functions": [],
+      "ood_subtype": "fake_helion_fault",
+      "notes": "Second non-existent Helion-X9 fault code HX-777."
+    }
+  ]
+}

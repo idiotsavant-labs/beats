@@ -1,0 +1,24 @@
+{
+  "id": "model:my-model-id",
+  "name": "My Model BEATS Diagnostic Profile",
+  "layer": "model",
+  "version": "1.0.0",
+  "model_target": "org/my-model-name",
+  "description": "Template model corpus extending the universal core. Copy this directory to corpora/models/<model-slug>/ and customize.",
+  "extends": [
+    "default"
+  ],
+  "cases_file": "model_cases.json",
+  "overrides_file": "overrides.json",
+  "profiles": {
+    "quick": {
+      "description": "Fast smoke diagnostic slice."
+    },
+    "full": {
+      "description": "Full diagnostic & auto-calibration suite."
+    },
+    "stress": {
+      "description": "High-pressure pathology stress slice."
+    }
+  }
+}

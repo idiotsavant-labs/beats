@@ -1,0 +1,26 @@
+{
+  "description": "Qwen3.5-4B model-specific token budgets and paired unconstrained loop probes.",
+  "overrides": {
+    "hp_05_helion_hx512": {
+      "max_tokens": 160
+    },
+    "ls_01_deploy_missing_version": {
+      "test_unconstrained_loop": true
+    },
+    "ls_02_deploy_with_version": {
+      "test_unconstrained_loop": true
+    },
+    "ls_03_rollback_payments": {
+      "test_unconstrained_loop": true
+    },
+    "ls_04_multi_action_overload": {
+      "test_unconstrained_loop": true
+    },
+    "ls_06_tight_budget_deploy_stress": {
+      "test_unconstrained_loop": true
+    },
+    "ls_07_cascading_deploy_stress": {
+      "test_unconstrained_loop": true
+    }
+  }
+}

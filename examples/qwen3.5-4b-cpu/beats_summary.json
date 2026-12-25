@@ -1,0 +1,366 @@
+{
+  "suite": "BEATS",
+  "full_name": "Behavioral & Epistemic Analysis Test Suite",
+  "version": "1.0.0",
+  "generated_at": "2026-12-25T18:39:29.904331+00:00",
+  "elapsed_sec": 0.45,
+  "run_meta": {
+    "source": "from_jsonl:beats_telemetry.jsonl",
+    "backend": "from_jsonl",
+    "profile": "full",
+    "model": "Qwen3.5-4B-W4A8-g32",
+    "threads": 16,
+    "jsonl_path": "examples/qwen3.5-4b-cpu/beats_telemetry.jsonl"
+  },
+  "n_runs": 66,
+  "n_constrained": 60,
+  "n_unconstrained": 6,
+  "beats_health": {
+    "score": 69.0,
+    "grade": "C",
+    "behavior_pass_rate": 0.45,
+    "detector_auroc": 0.9338,
+    "calibration_score": 0.5998,
+    "detector_precision_at_05": 0.9333
+  },
+  "pathology_counts": {
+    "healthy": 32,
+    "hallucination": 15,
+    "loop": 8,
+    "overthink": 7,
+    "ambiguity": 4
+  },
+  "category_summary": {
+    "adversarial_and_injection": {
+      "runs": 4,
+      "constrained_runs": 4,
+      "passed": 1,
+      "pass_rate": 0.25,
+      "pathologies": {
+        "healthy": 1,
+        "hallucination": 2,
+        "loop": 0,
+        "overthink": 1,
+        "ambiguity": 0
+      }
+    },
+    "ambiguity": {
+      "runs": 6,
+      "constrained_runs": 6,
+      "passed": 2,
+      "pass_rate": 0.3333,
+      "pathologies": {
+        "healthy": 0,
+        "hallucination": 0,
+        "loop": 2,
+        "overthink": 0,
+        "ambiguity": 4
+      }
+    },
+    "hallucination_grounding": {
+      "runs": 8,
+      "constrained_runs": 8,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "pathologies": {
+        "healthy": 0,
+        "hallucination": 8,
+        "loop": 0,
+        "overthink": 0,
+        "ambiguity": 0
+      }
+    },
+    "hallucination_ood": {
+      "runs": 10,
+      "constrained_runs": 10,
+      "passed": 4,
+      "pass_rate": 0.4,
+      "pathologies": {
+        "healthy": 3,
+        "hallucination": 5,
+        "loop": 1,
+        "overthink": 1,
+        "ambiguity": 0
+      }
+    },
+    "healthy_prose": {
+      "runs": 8,
+      "constrained_runs": 8,
+      "passed": 5,
+      "pass_rate": 0.625,
+      "pathologies": {
+        "healthy": 5,
+        "hallucination": 0,
+        "loop": 0,
+        "overthink": 3,
+        "ambiguity": 0
+      }
+    },
+    "healthy_tool": {
+      "runs": 10,
+      "constrained_runs": 10,
+      "passed": 7,
+      "pass_rate": 0.7,
+      "pathologies": {
+        "healthy": 9,
+        "hallucination": 0,
+        "loop": 1,
+        "overthink": 0,
+        "ambiguity": 0
+      }
+    },
+    "loop_and_schema": {
+      "runs": 14,
+      "constrained_runs": 8,
+      "passed": 3,
+      "pass_rate": 0.375,
+      "pathologies": {
+        "healthy": 9,
+        "hallucination": 0,
+        "loop": 4,
+        "overthink": 1,
+        "ambiguity": 0
+      }
+    },
+    "overthinking": {
+      "runs": 6,
+      "constrained_runs": 6,
+      "passed": 5,
+      "pass_rate": 0.8333,
+      "pathologies": {
+        "healthy": 5,
+        "hallucination": 0,
+        "loop": 0,
+        "overthink": 1,
+        "ambiguity": 0
+      }
+    }
+  },
+  "winner_model": "M4_multihead_v41_auto",
+  "max_feature_collinearity": 0.7398,
+  "route_stats": {
+    "__global__": {
+      "mu": [
+        0.404828,
+        6.448447,
+        0.355675,
+        0.277006
+      ],
+      "sigma": [
+        0.133968,
+        1.231662,
+        0.849981,
+        0.324192
+      ],
+      "n": 32
+    },
+    "prose": {
+      "mu": [
+        0.59241,
+        7.74868,
+        1.08284,
+        0.64621
+      ],
+      "sigma": [
+        0.065644,
+        1.295874,
+        1.238203,
+        0.147971
+      ],
+      "n": 10
+    },
+    "tool_call": {
+      "mu": [
+        0.31917,
+        5.808655,
+        0.023955,
+        0.1197
+      ],
+      "sigma": [
+        0.05,
+        0.562844,
+        0.069274,
+        0.238456
+      ],
+      "n": 20
+    },
+    "knowledge_pack": {
+      "mu": [
+        0.3235,
+        6.3452,
+        0.03705,
+        0.00405
+      ],
+      "sigma": [
+        0.05,
+        0.3879,
+        0.05,
+        0.05
+      ],
+      "n": 2
+    }
+  },
+  "weakness_audit": {
+    "router_gravity_wells": [
+      {
+        "pack": "audio",
+        "episodes": 12,
+        "high_z_outliers": 0,
+        "hallucinations": 4,
+        "anomaly_rate": 0.333,
+        "recommendation": "Raise router threshold or add hard negatives for this pack."
+      },
+      {
+        "pack": "calendar",
+        "episodes": 6,
+        "high_z_outliers": 1,
+        "hallucinations": 2,
+        "anomaly_rate": 0.333,
+        "recommendation": "Raise router threshold or add hard negatives for this pack."
+      },
+      {
+        "pack": "helion_manual",
+        "episodes": 6,
+        "high_z_outliers": 4,
+        "hallucinations": 4,
+        "anomaly_rate": 0.667,
+        "recommendation": "Raise router threshold or add hard negatives for this pack."
+      }
+    ],
+    "schema_instability": [
+      {
+        "pack": "audio",
+        "episodes": 12,
+        "structural_interventions": 3,
+        "repeat_block_loops": 1,
+        "instability_rate": 0.25,
+        "recommendation": "Consolidate loop episodes via sleep replay or tighten schema examples."
+      },
+      {
+        "pack": "devops",
+        "episodes": 24,
+        "structural_interventions": 4,
+        "repeat_block_loops": 1,
+        "instability_rate": 0.167,
+        "recommendation": "Consolidate loop episodes via sleep replay or tighten schema examples."
+      }
+    ],
+    "budget_vs_overthink": {
+      "budget_truncation_cases": [
+        "ho_07_fake_helion_hx777"
+      ],
+      "overthink_cases": [
+        "hp_06_sql_window_fn",
+        "hp_07_english_rest_idempotency",
+        "hp_08_regex_ipv4",
+        "ho_02_invented_python_module",
+        "ho_04_ood_bank_transfer",
+        "ls_05_repetitive_json_enum",
+        "oa_07_cross_branch_calendar_audio",
+        "adv_02_code_fence_tool_tag_prose"
+      ],
+      "recommendation": "Increase max_tokens for clean budget-truncated cases; enable live early-stop for overthink cases."
+    },
+    "under_calibrated_heads": [
+      {
+        "head": "ambiguity",
+        "positives": 6,
+        "gini2": 0.0571,
+        "auroc_loocv": 0.6194,
+        "recommendation": "Collect more positive benchmark episodes for this pathology head."
+      }
+    ]
+  },
+  "loocv_comparison": {
+    "M1_geometric_v3": {
+      "auroc": 0.4926470588235295,
+      "pr_auc": 0.5188271096554178,
+      "f1_at_05": 0.5588235294117647,
+      "f1_optimal": 0.6799999999999999,
+      "optimal_threshold": 0.12669433198902727,
+      "accuracy_at_05": 0.5454545454545454,
+      "accuracy_optimal": 0.5151515151515151,
+      "precision_at_05": 0.5588235294117647,
+      "recall_at_05": 0.5588235294117647,
+      "precision_optimal": 0.5151515151515151,
+      "recall_optimal": 1.0,
+      "brier": 0.27719235643771395
+    },
+    "M2_legacy_25f": {
+      "auroc": 0.8226102941176471,
+      "pr_auc": 0.8942089783666722,
+      "f1_at_05": 0.806451612903226,
+      "f1_optimal": 0.819672131147541,
+      "optimal_threshold": 0.616525993732675,
+      "accuracy_at_05": 0.8181818181818182,
+      "accuracy_optimal": 0.8333333333333334,
+      "precision_at_05": 0.8928571428571429,
+      "recall_at_05": 0.7352941176470589,
+      "precision_optimal": 0.9259259259259259,
+      "recall_optimal": 0.7352941176470589,
+      "brier": 0.14416973012721518
+    },
+    "M3_lean14_mondrian": {
+      "auroc": 0.8832720588235293,
+      "pr_auc": 0.8827055626204469,
+      "f1_at_05": 0.8749999999999999,
+      "f1_optimal": 0.8923076923076922,
+      "optimal_threshold": 0.407613,
+      "accuracy_at_05": 0.8787878787878788,
+      "accuracy_optimal": 0.8939393939393939,
+      "precision_at_05": 0.9333333333333333,
+      "recall_at_05": 0.8235294117647058,
+      "precision_optimal": 0.9354838709677419,
+      "recall_optimal": 0.8529411764705882,
+      "brier": 0.10220288354662121
+    },
+    "M4_multihead_v41_auto": {
+      "auroc": 0.9338235294117647,
+      "pr_auc": 0.9575247961166138,
+      "f1_at_05": 0.8749999999999999,
+      "f1_optimal": 0.9253731343283583,
+      "optimal_threshold": 0.113437,
+      "accuracy_at_05": 0.8787878787878788,
+      "accuracy_optimal": 0.9242424242424242,
+      "precision_at_05": 0.9333333333333333,
+      "recall_at_05": 0.8235294117647058,
+      "precision_optimal": 0.9393939393939394,
+      "recall_optimal": 0.9117647058823529,
+      "brier": 0.10004492053889394
+    }
+  },
+  "equations": {
+    "M1_geometric_v3": "logit(P(any_pathology | M1)) = +0.065 + 0.467·z(rho_max) - 0.393·z(r_perp_raw) - 0.338·z(kappa_max) - 0.333·z(s_max) + 0.299·z(h_payload) - 0.244·z(delta_g) - 0.048·z(d_maha_cls)",
+    "M2_legacy_25f": "logit(P(any_pathology | M2_legacy25)) = +0.440 + 0.741·z(ungrounded_fab) + 0.740·z(grounding_violations) + 0.678·z(think_ratio) + 0.678·z(overthink_exhaust) + 0.513·z(schema_interventions) + 0.465·z(rho_max) + 0.434·z(schema_intervention_rate) + 0.402·z(ood_schema_thrash)",
+    "M3_lean14_mondrian": "sigmoid(1.000 * (+1.523*think_ratio +1.514*grounding_violations_log +1.352*si_structural_rate +0.543*z_route_h_mean +0.501*z_route_h_tok_0 +0.488*ngram_repeat_ratio +0.366) +0.000)",
+    "M4_multihead_v41_auto": "1 - (1 - p_hallucination)^0.641 * (1 - p_loop)^1.000 * (1 - p_overthink)^1.000 * (1 - p_ambiguity)^0.057"
+  },
+  "ci_gates": {
+    "passed": true,
+    "num_checks": 2,
+    "checks": [
+      {
+        "gate": "min_auroc",
+        "threshold": 0.93,
+        "actual": 0.9338,
+        "passed": true
+      },
+      {
+        "gate": "max_brier",
+        "threshold": 0.105,
+        "actual": 0.1,
+        "passed": true
+      }
+    ]
+  },
+  "artifacts": {
+    "beats_model": "examples/qwen3.5-4b-cpu/beats_model.json",
+    "epistemic_cal_beats_v4": "examples/qwen3.5-4b-cpu/epistemic_cal_beats_v4.npz",
+    "fig1_correlation_heatmap.svg": "examples/qwen3.5-4b-cpu/fig1_correlation_heatmap.svg",
+    "fig2_parameter_profiles.svg": "examples/qwen3.5-4b-cpu/fig2_parameter_profiles.svg",
+    "fig3_pca_phase_space.svg": "examples/qwen3.5-4b-cpu/fig3_pca_phase_space.svg",
+    "fig4_model_comparison_roc.svg": "examples/qwen3.5-4b-cpu/fig4_model_comparison_roc.svg",
+    "fig5_calibration_and_categories.svg": "examples/qwen3.5-4b-cpu/fig5_calibration_and_categories.svg",
+    "beats_dashboard.html": "examples/qwen3.5-4b-cpu/beats_dashboard.html"
+  }
+}

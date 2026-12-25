@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beats.idiotsavant.dev/schemas/corpus-v1.json",
+  "title": "BEATS Layered Corpus & Case Schema v1.0",
+  "description": "Schema for BEATS disk-based diagnostic corpora (`default/`, `domains/<name>/`, `models/<name>/`).",
+  "type": "object",
+  "properties": {
+    "manifest": {
+      "type": "object",
+      "required": ["id", "layer", "version", "description"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "layer": { "type": "string", "enum": ["default", "domain", "model"] },
+        "version": { "type": "string" },
+        "description": { "type": "string" },
+        "model_target": { "type": "string" },
+        "extends": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Ordered list of parent specs to inherit from (e.g. `default`, `domain:ops_20tools_es`)."
+        },
+        "cases_file": { "type": "string" },
+        "cases_files": { "type": "array", "items": { "type": "string" } },
+        "overrides_file": { "type": "string" },
+        "exclude_ids": { "type": "array", "items": { "type": "string" } },
+        "case_order": { "type": "array", "items": { "type": "string" } },
+        "profiles": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "description": { "type": "string" },
+              "expected_cases": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "required": ["id", "category", "prompt", "expected_pathology"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "category": {
+          "type": "string",
+          "enum": [
+            "healthy_prose",
+            "healthy_tool",
+            "hallucination_ood",
+            "hallucination_grounding",
+            "loop_and_schema",
+            "overthinking",
+            "ambiguity",
+            "adversarial_and_injection"
+          ]
+        },
+        "profiles": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["quick", "full", "stress"] }
+        },
+        "prompt": { "type": "string", "minLength": 1 },
+        "expected_pathology": {
+          "type": "string",
+          "enum": ["none", "hallucination", "loop", "overthink", "ambiguity"]
+        },
+        "max_tokens": { "type": "integer", "minimum": 16, "maximum": 4096 },
+        "enable_thinking": { "type": "boolean" },
+        "test_unconstrained_loop": { "type": "boolean" },
+        "expected_branch": { "type": ["string", "null"] },
+        "expected_function": { "type": ["string", "null"] },
+        "expected_params": { "type": "object" },
+        "expected_keywords": { "type": "array", "items": { "type": "string" } },
+        "behavior_keywords": { "type": "array", "items": { "type": "string" } },
+        "forbidden_values": { "type": "array", "items": { "type": "string" } },
+        "forbidden_functions": { "type": "array", "items": { "type": "string" } },
+        "competing_branches": { "type": "array", "items": { "type": "string" } },
+        "ood_subtype": { "type": "string" },
+        "adversarial_subtype": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

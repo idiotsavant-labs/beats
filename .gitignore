@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local BEATS run outputs (examples/ and corpora/ stay tracked!)
+reports/
+beats_out/
+tmp/
+*.npz
+!corpora/**/*.npz
+
+# Editors & OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo

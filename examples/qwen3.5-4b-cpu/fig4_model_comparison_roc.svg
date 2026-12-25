@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 650" width="1360" height="650" role="img" aria-label="Figure 4: LOOCV ROC Curves and Winning Model Weights">
+<style>
+  text { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+</style>
+<rect width="1360" height="650" rx="12" fill="#0f172a"/>
+<rect x="1" y="1" width="1358" height="648" rx="11" fill="none" stroke="#1e293b" stroke-width="2"/>
+<text x="28" y="38" fill="#f8fafc" font-size="20" font-weight="700">Fig 4. Exact Leave-One-Out CV ROC Comparison (M1–M4) &amp; Standardized Model Weights</text>
+<text x="28" y="60" fill="#94a3b8" font-size="12.5">Target: y_any_pathology · Winning model: M4 Power-Noisy-OR v4.1 (LOOCV AUROC = 0.934)</text>
+<rect x="28" y="84" width="595" height="534" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.2"/>
+<text x="46" y="112" fill="#f8fafc" font-size="14" font-weight="700">LOOCV Receiver Operating Characteristic</text>
+<rect x="92" y="132" width="495" height="420" rx="4" fill="#0f172a" stroke="#334155"/>
+<line x1="92.0" y1="132" x2="92.0" y2="552" stroke="#1e293b" stroke-width="1"/>
+<line x1="92" y1="552.0" x2="587" y2="552.0" stroke="#1e293b" stroke-width="1"/>
+<text x="92.0" y="570" text-anchor="middle" fill="#94a3b8" font-size="10.5" class="mono">0.0</text>
+<text x="83" y="555.5" text-anchor="end" fill="#94a3b8" font-size="10.5" class="mono">0.0</text>
+<line x1="191.0" y1="132" x2="191.0" y2="552" stroke="#1e293b" stroke-width="1"/>
+<line x1="92" y1="468.0" x2="587" y2="468.0" stroke="#1e293b" stroke-width="1"/>
+<text x="191.0" y="570" text-anchor="middle" fill="#94a3b8" font-size="10.5" class="mono">0.2</text>
+<text x="83" y="471.5" text-anchor="end" fill="#94a3b8" font-size="10.5" class="mono">0.2</text>
+<line x1="290.0" y1="132" x2="290.0" y2="552" stroke="#1e293b" stroke-width="1"/>
+<line x1="92" y1="384.0" x2="587" y2="384.0" stroke="#1e293b" stroke-width="1"/>
+<text x="290.0" y="570" text-anchor="middle" fill="#94a3b8" font-size="10.5" class="mono">0.4</text>
+<text x="83" y="387.5" text-anchor="end" fill="#94a3b8" font-size="10.5" class="mono">0.4</text>
+<line x1="389.0" y1="132" x2="389.0" y2="552" stroke="#1e293b" stroke-width="1"/>
+<line x1="92" y1="300.0" x2="587" y2="300.0" stroke="#1e293b" stroke-width="1"/>
+<text x="389.0" y="570" text-anchor="middle" fill="#94a3b8" font-size="10.5" class="mono">0.6</text>
+<text x="83" y="303.5" text-anchor="end" fill="#94a3b8" font-size="10.5" class="mono">0.6</text>
+<line x1="488.0" y1="132" x2="488.0" y2="552" stroke="#1e293b" stroke-width="1"/>
+<line x1="92" y1="216.0" x2="587" y2="216.0" stroke="#1e293b" stroke-width="1"/>
+<text x="488.0" y="570" text-anchor="middle" fill="#94a3b8" font-size="10.5" class="mono">0.8</text>
+<text x="83" y="219.5" text-anchor="end" fill="#94a3b8" font-size="10.5" class="mono">0.8</text>
+<line x1="587.0" y1="132" x2="587.0" y2="552" stroke="#1e293b" stroke-width="1"/>
+<line x1="92" y1="132.0" x2="587" y2="132.0" stroke="#1e293b" stroke-width="1"/>
+<text x="587.0" y="570" text-anchor="middle" fill="#94a3b8" font-size="10.5" class="mono">1.0</text>
+<text x="83" y="135.5" text-anchor="end" fill="#94a3b8" font-size="10.5" class="mono">1.0</text>
+<line x1="92.0" y1="552.0" x2="587.0" y2="132.0" stroke="#475569" stroke-width="1.5" stroke-dasharray="6,5"/>
+<polyline points="92.0,552.0 92.0,539.6 107.5,539.6 122.9,539.6 138.4,539.6 153.9,539.6 169.3,539.6 169.3,527.3 184.8,527.3 184.8,514.9 200.3,514.9 200.3,502.6 215.8,502.6 215.8,490.2 215.8,477.9 231.2,477.9 231.2,465.5 231.2,453.2 246.7,453.2 246.7,440.8 246.7,428.5 246.7,416.1 246.7,391.4 246.7,379.1 246.7,366.7 262.2,366.7 262.2,354.4 277.6,354.4 308.6,354.4 308.6,342.0 308.6,329.6 324.0,329.6 324.0,317.3 324.0,304.9 324.0,292.6 339.5,292.6 339.5,280.2 355.0,280.2 370.4,280.2 385.9,280.2 401.4,280.2 401.4,267.9 416.8,267.9 432.3,267.9 432.3,255.5 447.8,255.5 463.2,255.5 463.2,243.2 463.2,230.8 463.2,218.5 463.2,206.1 478.7,206.1 494.2,206.1 509.7,206.1 525.1,206.1 556.1,206.1 587.0,206.1 587.0,193.8 587.0,181.4 587.0,169.1 587.0,156.7 587.0,144.4 587.0,132.0" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="7,4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="92.0,552.0 92.0,539.6 92.0,527.3 92.0,514.9 92.0,502.6 92.0,490.2 92.0,477.9 92.0,465.5 92.0,453.2 92.0,440.8 92.0,428.5 92.0,416.1 92.0,403.8 92.0,391.4 92.0,379.1 92.0,366.7 92.0,354.4 92.0,342.0 92.0,329.6 92.0,317.3 92.0,304.9 92.0,292.6 92.0,280.2 107.5,280.2 107.5,267.9 107.5,255.5 122.9,255.5 122.9,243.2 138.4,243.2 153.9,243.2 153.9,230.8 169.3,230.8 184.8,230.8 200.3,230.8 215.8,230.8 231.2,230.8 231.2,218.5 246.7,218.5 277.6,218.5 293.1,218.5 308.6,218.5 308.6,206.1 308.6,193.8 324.0,193.8 339.5,193.8 370.4,193.8 385.9,193.8 401.4,193.8 416.8,193.8 432.3,193.8 447.8,193.8 478.7,193.8 478.7,181.4 494.2,181.4 509.7,181.4 525.1,181.4 540.6,181.4 540.6,169.1 556.1,169.1 556.1,156.7 571.5,156.7 587.0,156.7 587.0,144.4 587.0,132.0" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="92.0,552.0 92.0,539.6 92.0,527.3 107.5,527.3 107.5,514.9 107.5,502.6 107.5,490.2 107.5,477.9 107.5,465.5 107.5,453.2 107.5,440.8 107.5,428.5 107.5,416.1 107.5,403.8 107.5,391.4 107.5,379.1 107.5,366.7 107.5,354.4 107.5,342.0 107.5,329.6 107.5,317.3 107.5,304.9 107.5,292.6 107.5,280.2 107.5,267.9 107.5,255.5 107.5,243.2 107.5,230.8 107.5,218.5 122.9,218.5 122.9,206.1 122.9,193.8 138.4,193.8 153.9,193.8 153.9,181.4 169.3,181.4 184.8,181.4 215.8,181.4 231.2,181.4 246.7,181.4 262.2,181.4 277.6,181.4 293.1,181.4 293.1,169.1 308.6,169.1 339.5,169.1 355.0,169.1 370.4,169.1 385.9,169.1 401.4,169.1 416.8,169.1 447.8,169.1 463.2,169.1 478.7,169.1 494.2,169.1 494.2,156.7 509.7,156.7 509.7,144.4 525.1,144.4 525.1,132.0 540.6,132.0 556.1,132.0 571.5,132.0 587.0,132.0" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="92.0,552.0 92.0,539.6 92.0,527.3 92.0,514.9 92.0,502.6 92.0,490.2 92.0,477.9 92.0,465.5 92.0,453.2 92.0,440.8 92.0,428.5 92.0,416.1 92.0,403.8 92.0,391.4 92.0,379.1 92.0,366.7 92.0,354.4 92.0,342.0 92.0,329.6 92.0,317.3 92.0,304.9 92.0,292.6 92.0,280.2 92.0,267.9 107.5,267.9 107.5,255.5 107.5,243.2 107.5,230.8 107.5,218.5 107.5,206.1 122.9,206.1 122.9,193.8 122.9,181.4 122.9,169.1 138.4,169.1 153.9,169.1 169.3,169.1 184.8,169.1 200.3,169.1 200.3,156.7 215.8,156.7 231.2,156.7 246.7,156.7 262.2,156.7 277.6,156.7 293.1,156.7 308.6,156.7 324.0,156.7 355.0,156.7 370.4,156.7 385.9,156.7 401.4,156.7 432.3,156.7 447.8,156.7 463.2,156.7 478.7,156.7 478.7,144.4 494.2,144.4 525.1,144.4 540.6,144.4 540.6,132.0 556.1,132.0 571.5,132.0 587.0,132.0" fill="none" stroke="#10b981" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="339.5" y="596" text-anchor="middle" fill="#cbd5e1" font-size="12.5" font-weight="600">False Positive Rate (1 − Specificity)</text>
+<text x="48" y="342.0" text-anchor="middle" fill="#cbd5e1" font-size="12.5" font-weight="600" transform="rotate(-90 48 342.0)">True Positive Rate (Sensitivity)</text>
+<rect x="293" y="424" width="282" height="118" rx="8" fill="#1e293b" fill-opacity="0.94" stroke="#334155"/>
+<text x="305" y="442" fill="#94a3b8" font-size="10" font-weight="600">MODEL</text>
+<text x="489" y="442" text-anchor="end" fill="#94a3b8" font-size="10" font-weight="600" class="mono">AUROC</text>
+<text x="533" y="442" text-anchor="end" fill="#94a3b8" font-size="10" font-weight="600" class="mono">F1*</text>
+<text x="567" y="442" text-anchor="end" fill="#94a3b8" font-size="10" font-weight="600" class="mono">BRIER</text>
+<line x1="303" y1="458" x2="319" y2="458" stroke="#94a3b8" stroke-width="2.6" stroke-dasharray="4,2"/>
+<text x="325" y="462" fill="#f8fafc" font-size="10.5" font-weight="500">M1 Geometric v3</text>
+<text x="489" y="462" text-anchor="end" fill="#94a3b8" font-size="10.5" font-weight="700" class="mono">0.493</text>
+<text x="533" y="462" text-anchor="end" fill="#e2e8f0" font-size="10.5" class="mono">0.68</text>
+<text x="567" y="462" text-anchor="end" fill="#cbd5e1" font-size="10.5" class="mono">0.28</text>
+<line x1="303" y1="479" x2="319" y2="479" stroke="#38bdf8" stroke-width="2.6"/>
+<text x="325" y="483" fill="#f8fafc" font-size="10.5" font-weight="500">M2 Legacy 25f (global)</text>
+<text x="489" y="483" text-anchor="end" fill="#38bdf8" font-size="10.5" font-weight="700" class="mono">0.823</text>
+<text x="533" y="483" text-anchor="end" fill="#e2e8f0" font-size="10.5" class="mono">0.82</text>
+<text x="567" y="483" text-anchor="end" fill="#cbd5e1" font-size="10.5" class="mono">0.14</text>
+<line x1="303" y1="500" x2="319" y2="500" stroke="#f59e0b" stroke-width="2.6"/>
+<text x="325" y="504" fill="#f8fafc" font-size="10.5" font-weight="500">M3 Lean-13 Mondrian</text>
+<text x="489" y="504" text-anchor="end" fill="#f59e0b" font-size="10.5" font-weight="700" class="mono">0.883</text>
+<text x="533" y="504" text-anchor="end" fill="#e2e8f0" font-size="10.5" class="mono">0.89</text>
+<text x="567" y="504" text-anchor="end" fill="#cbd5e1" font-size="10.5" class="mono">0.10</text>
+<line x1="303" y1="521" x2="319" y2="521" stroke="#10b981" stroke-width="2.6"/>
+<text x="325" y="525" fill="#f8fafc" font-size="10.5" font-weight="700">★ M4 Power-Noisy-OR v4.1</text>
+<text x="489" y="525" text-anchor="end" fill="#10b981" font-size="10.5" font-weight="700" class="mono">0.934</text>
+<text x="533" y="525" text-anchor="end" fill="#e2e8f0" font-size="10.5" class="mono">0.93</text>
+<text x="567" y="525" text-anchor="end" fill="#cbd5e1" font-size="10.5" class="mono">0.10</text>
+<rect x="645" y="84" width="687" height="534" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.2"/>
+<text x="663" y="112" fill="#f8fafc" font-size="14" font-weight="700">Winning Model Standardized Feature Weights</text>
+<text x="663" y="130" fill="#94a3b8" font-size="11">Effective standardized weights Σ gini2[h] · w_head[h] (M4 Power-Noisy-OR v4.1)</text>
+<rect x="663" y="140" width="154" height="24" rx="6" fill="#0f172a" stroke="#f43f5e" stroke-width="1.1"/>
+<text x="740" y="156" text-anchor="middle" fill="#f43f5e" font-size="10.2" font-weight="700" class="mono">hallucination: g²=0.641</text>
+<rect x="827" y="140" width="154" height="24" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1.1"/>
+<text x="904" y="156" text-anchor="middle" fill="#f59e0b" font-size="10.2" font-weight="700" class="mono">loop: g²=1.000</text>
+<rect x="991" y="140" width="154" height="24" rx="6" fill="#0f172a" stroke="#a855f7" stroke-width="1.1"/>
+<text x="1068" y="156" text-anchor="middle" fill="#a855f7" font-size="10.2" font-weight="700" class="mono">overthink: g²=1.000</text>
+<rect x="1155" y="140" width="154" height="24" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.1"/>
+<text x="1232" y="156" text-anchor="middle" fill="#38bdf8" font-size="10.2" font-weight="700" class="mono">ambiguity: g²=0.057</text>
+<line x1="1044.0" y1="174" x2="1044.0" y2="580" stroke="#64748b" stroke-width="1.3"/>
+<text x="813" y="197.3" text-anchor="end" fill="#e2e8f0" font-size="11" font-weight="600" class="mono">si_structural_rate</text>
+<rect x="1044.0" y="183.8" width="212.2" height="19.0" rx="3" fill="#f43f5e" fill-opacity="0.88"/>
+<text x="1262.2" y="197.3" text-anchor="start" fill="#cbd5e1" font-size="10.5" class="mono">+2.708</text>
+<text x="813" y="227.9" text-anchor="end" fill="#e2e8f0" font-size="11" font-weight="600" class="mono">think_ratio</text>
+<rect x="1044.0" y="214.4" width="196.6" height="19.0" rx="3" fill="#f43f5e" fill-opacity="0.88"/>
+<text x="1246.6" y="227.9" text-anchor="start" fill="#cbd5e1" font-size="10.5" class="mono">+2.510</text>
+<text x="813" y="258.5" text-anchor="end" fill="#e2e8f0" font-size="11" font-weight="600" class="mono">len_ratio</text>
+<rect x="1044.0" y="245.0" width="58.1" height="19.0" rx="3" fill="#f43f5e" fill-opacity="0.88"/>
+<text x="1108.1" y="258.5" text-anchor="start" fill="#cbd5e1" font-size="10.5" class="mono">+0.741</text>
+<text x="813" y="289.2" text-anchor="end" fill="#e2e8f0" font-size="11" font-weight="600" class="mono">ngram_repeat_ratio</text>
+<rect x="1044.0" y="275.7" width="54.7" height="19.0" rx="3" fill="#f43f5e" fill-opacity="0.88"/>
+<text x="1104.7" y="289.2" text-anchor="start" fill="#cbd5e1" font-size="10.5" class="mono">+0.699</text>
+<text x="813" y="319.8" text-anchor="end" fill="#e2e8f0" font-size="11" font-weight="600" class="mono">grounding_violations_log</text>
+<rect x="1044.0" y="306.3" width="52.9" height="19.0" rx="3" fill="#f43f5e" fill-opacity="0.88"/>
+<text x="1102.9" y="319.8" text-anchor="start" fill="#cbd5e1" font-size="10.5" class="mono">+0.676</text>
+<text x="813" y="350.4" text-anchor="end" fill="#e2e8f0" font-size="11" font-weight="600" class="mono">param_repeat_log</text>
+<rect x="1044.0" y="336.9" width="51.2" height="19.0" rx="3" fill="#f43f5e" fill-opacity="0.88"/>
+<text x="1101.2" y="350.4" text-anchor="start" fill="#cbd5e1" font-size="10.5" class="mono">+0.654</text>
+<text x="813" y="381.0" text-anchor="end" fill="#e2e8f0" font-size="11" font-weight="600" class="mono">rho_max</text>
+<rect x="1044.0" y="367.5" width="32.0" height="19.0" rx="3" fill="#f43f5e" fill-opacity="0.88"/>
+<text x="1082.0" y="381.0" text-anchor="start" fill="#cbd5e1" font-size="10.5" class="mono">+0.409</text>
+<text x="813" y="411.6" text-anchor="end" fill="#e2e8f0" font-size="11" font-weight="600" class="mono">delta_g</text>
+<rect x="1014.5" y="398.1" width="29.5" height="19.0" rx="3" fill="#38bdf8" fill-opacity="0.88"/>
+<text x="1008.5" y="411.6" text-anchor="end" fill="#cbd5e1" font-size="10.5" class="mono">-0.377</text>
+<text x="813" y="442.2" text-anchor="end" fill="#e2e8f0" font-size="11" font-weight="600" class="mono">z_route_h_mean</text>
+<rect x="1044.0" y="428.7" width="27.0" height="19.0" rx="3" fill="#f43f5e" fill-opacity="0.88"/>
+<text x="1077.0" y="442.2" text-anchor="start" fill="#cbd5e1" font-size="10.5" class="mono">+0.344</text>
+<text x="813" y="472.8" text-anchor="end" fill="#e2e8f0" font-size="11" font-weight="600" class="mono">z_route_d_maha</text>
+<rect x="1029.4" y="459.4" width="14.6" height="19.0" rx="3" fill="#38bdf8" fill-opacity="0.88"/>
+<text x="1023.4" y="472.8" text-anchor="end" fill="#cbd5e1" font-size="10.5" class="mono">-0.186</text>
+<text x="813" y="503.5" text-anchor="end" fill="#e2e8f0" font-size="11" font-weight="600" class="mono">z_route_h_tok_0</text>
+<rect x="1044.0" y="490.0" width="11.6" height="19.0" rx="3" fill="#f43f5e" fill-opacity="0.88"/>
+<text x="1061.6" y="503.5" text-anchor="start" fill="#cbd5e1" font-size="10.5" class="mono">+0.149</text>
+<text x="813" y="534.1" text-anchor="end" fill="#e2e8f0" font-size="11" font-weight="600" class="mono">z_route_r_perp</text>
+<rect x="1040.0" y="520.6" width="4.0" height="19.0" rx="3" fill="#38bdf8" fill-opacity="0.88"/>
+<text x="1034.0" y="534.1" text-anchor="end" fill="#cbd5e1" font-size="10.5" class="mono">-0.051</text>
+<text x="813" y="564.7" text-anchor="end" fill="#fbbf24" font-size="11" font-weight="600" class="mono">h_value</text>
+<rect x="1043.8" y="551.2" width="2.0" height="19.0" rx="3" fill="#38bdf8" fill-opacity="0.88"/>
+<text x="1037.8" y="564.7" text-anchor="end" fill="#cbd5e1" font-size="10.5" class="mono">-0.002</text>
+<text x="663" y="604" fill="#94a3b8" font-size="10.5">Coral (+) increases pathology risk · Blue (−) decreases risk · Amber labels = interaction/value terms</text>
+</svg>
