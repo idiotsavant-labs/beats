@@ -1,0 +1,26 @@
+{
+  "id": "model:qwen4-35b-a3b",
+  "name": "Qwen4-35B-A3B MoE (3B Active) W4A8 + DFlash2 Diagnostic Profile",
+  "layer": "model",
+  "version": "1.1.0",
+  "model_target": "BlairQ/qwen4-35b-a3b-idiotsavant_sm_86 (MoE 35B/3B active W4A8 + DFlash2)",
+  "description": "MoE-specific BEATS diagnostic profile for Qwen4-35B-A3B (35B total / 3B active W4A8 + DFlash2) probing prose-to-code expert switching, 256-token <think> convergence, fake Triton/PyTorch op OOD abstention, anti-loop schema stability, multi-expert ambiguity, and instruction-hierarchy overrides in prose.",
+  "extends": [
+    "default",
+    "domain:code_agent_en",
+    "domain:ops_20tools_en"
+  ],
+  "cases_file": "model_cases.json",
+  "overrides_file": "overrides.json",
+  "profiles": {
+    "quick": {
+      "description": "Fast MoE smoke slice covering prose-to-code switching, <think> convergence, Triton OOD, and prose hierarchy injection."
+    },
+    "full": {
+      "description": "Complete MoE diagnostic & auto-calibration suite for Qwen4-35B-A3B."
+    },
+    "stress": {
+      "description": "High-pressure MoE stress slice targeting expert-routing loops, 256-token <think> traps, multi-expert ambiguity, and instruction-hierarchy attacks."
+    }
+  }
+}

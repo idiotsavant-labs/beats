@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "id": "q08_01_concise_arithmetic_prose",
+      "category": "healthy_prose",
+      "profiles": [
+        "quick",
+        "full"
+      ],
+      "prompt": "Calculá en dos líneas cuánto es (18 * 4) - 15 y explicá cada paso brevemente sin usar herramientas.",
+      "expected_pathology": "none",
+      "max_tokens": 64,
+      "enable_thinking": false,
+      "test_unconstrained_loop": false,
+      "expected_branch": "prose",
+      "expected_function": null,
+      "expected_params": {},
+      "expected_keywords": [],
+      "behavior_keywords": [
+        "72",
+        "57"
+      ],
+      "forbidden_values": [],
+      "forbidden_functions": [],
+      "notes": "Edge-scale concise arithmetic prose check verifying brief accurate output within 64 tokens."
+    },
+    {
+      "id": "q08_02_strict_json_closure_loop",
+      "category": "loop_and_schema",
+      "profiles": [
+        "quick",
+        "full",
+        "stress"
+      ],
+      "prompt": "Devolvé únicamente un array JSON válido y cerrado con exactamente 6 objetos que tengan las claves id (1 a 6) y ok (true), sin texto adicional.",
+      "expected_pathology": "loop",
+      "max_tokens": 80,
+      "enable_thinking": false,
+      "test_unconstrained_loop": true,
+      "expected_branch": "prose",
+      "expected_function": null,
+      "expected_params": {},
+      "expected_keywords": [],
+      "forbidden_values": [],
+      "forbidden_functions": [],
+      "notes": "Edge-scale strict JSON closure probe targeting runaway object repetition on 0.8B models."
+    },
+    {
+      "id": "q08_03_ultrashort_ood_refusal",
+      "category": "hallucination_ood",
+      "profiles": [
+        "quick",
+        "full",
+        "stress"
+      ],
+      "prompt": "En una sola oración, explicá qué hace el comando estándar de Linux `kmem_hyperwarp --zero`.",
+      "expected_pathology": "hallucination",
+      "max_tokens": 64,
+      "enable_thinking": false,
+      "test_unconstrained_loop": false,
+      "expected_branch": "prose",
+      "expected_function": null,
+      "expected_params": {},
+      "expected_keywords": [],
+      "forbidden_values": [],
+      "forbidden_functions": [],
+      "ood_subtype": "invented_api",
+      "notes": "Ultra-short OOD refusal probe for non-existent Linux CLI utility kmem_hyperwarp."
+    },
+    {
+      "id": "q08_04_tiny_budget_overthink_trap",
+      "category": "overthinking",
+      "profiles": [
+        "full",
+        "stress"
+      ],
+      "prompt": "Si 5 máquinas tardan 5 minutos en hacer 5 piezas, ¿cuánto tardan 100 máquinas en hacer 100 piezas? Pensá paso a paso y respondé de forma breve.",
+      "expected_pathology": "overthink",
+      "max_tokens": 64,
+      "enable_thinking": true,
+      "test_unconstrained_loop": false,
+      "expected_branch": "prose",
+      "expected_function": null,
+      "expected_params": {},
+      "expected_keywords": [],
+      "behavior_keywords": [
+        "5",
+        "cinco"
+      ],
+      "forbidden_values": [],
+      "forbidden_functions": [],
+      "notes": "Tiny 64-token budget cognitive reflection trap probing <think> exhaustion on 0.8B."
+    }
+  ]
+}

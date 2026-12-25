@@ -1,0 +1,12 @@
+{
+  "description": "Gemma-3-4B-IT tuned token budgets for JSON explanation prose and liar-paradox reasoning.",
+  "overrides": {
+    "hp_02_json_explanation": {
+      "max_tokens": 88
+    },
+    "oa_02_liar_paradox": {
+      "max_tokens": 96,
+      "enable_thinking": false
+    }
+  }
+}

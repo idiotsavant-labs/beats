@@ -1,4 +1,4 @@
-"""BEATS CLI — `beats run | compare | corpora | list-cases | inspect-cal`."""
+"""BEATS CLI — `beats run | compare | corpora | list-cases | inspect-cal | export-sleep`."""
 from __future__ import annotations
 
 import argparse
@@ -8,10 +8,12 @@ import sys
 from pathlib import Path
 
 from . import BEATS_FULL_NAME, BEATS_NAME, BEATS_VERSION
+from .backends import load_jsonl_rows
 from .calibration import _sanitize_json, load_calibration_npz
 from .compare import compare_summaries, evaluate_ci_gates
 from .corpora import list_corpora, resolve_corpus, validate_corpus_tree
 from .runner import run_beats
+from .sleep_export import export_sleep_bundle
 
 
 def _should_disable_cuda(argv: list[str] | None) -> bool:
@@ -46,6 +48,8 @@ def build_cli_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--http-logprobs", action="store_true", help="Request logprobs=True to compute Shannon entropy on standard vLLM/OpenAI servers.")
     p_run.add_argument("--send-tools", action="store_true", help="Send domain tools_schema.json in OpenAI `tools` field.")
     p_run.add_argument("--http-timeout", type=float, default=120.0)
+    p_run.add_argument("--vllm-subspace-cal", default="", help="Optional CODI or vLLM-IdiotSavant .npz archive to project hidden states over HTTP.")
+    p_run.add_argument("--vllm-trace-jsonl", default="", help="Optional VLLM_Q4_EPIST_TRACE JSONL sidecar to merge with HTTP runs.")
     # Optional native CODI backend options
     p_run.add_argument("--codi-repo", default="", help="Path to local codi-engine repo (when using --backend cpu|cuda).")
     p_run.add_argument("--model", default="", help="CODI .bacodi model path (native backend).")
@@ -63,6 +67,8 @@ def build_cli_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--compare", default="", help="Baseline beats_summary.json for regression diff.")
     p_run.add_argument("--max-cases", type=int, default=0)
     p_run.add_argument("--out-dir", default="reports/beats")
+    p_run.add_argument("--export-sleep", default="", help="Optional output dir for CODI SleepStore bundle (episodes.jsonl + verified_buffer.jsonl).")
+    p_run.add_argument("--sleep-include-l1", action="store_true", help="Include healthy L1 rows in --export-sleep bundle.")
     p_run.add_argument("--gate-min-auroc", type=float, default=None)
     p_run.add_argument("--gate-max-brier", type=float, default=None)
     p_run.add_argument("--gate-min-pass-rate", type=float, default=None)
@@ -99,6 +105,16 @@ def build_cli_parser() -> argparse.ArgumentParser:
     p_cal = sub.add_parser("inspect-cal", help="Inspect a calibrated v4.1 .npz artifact (heads, Gini^2, tau, audit).")
     p_cal.add_argument("path", help="Path to epistemic_cal_beats_v4.npz")
     p_cal.add_argument("--json", action="store_true", help="Print raw JSON metadata.")
+
+    # 6. `beats export-sleep`
+    p_slp = sub.add_parser("export-sleep", help="Export BEATS telemetry JSONL to a CODI SleepStore bundle.")
+    p_slp.add_argument("telemetry_jsonl", help="Path to beats_telemetry.jsonl")
+    p_slp.add_argument("--out-dir", required=True, help="Destination directory for episodes.jsonl, verified_buffer.jsonl, and manifest.")
+    p_slp.add_argument("--corpus", default="", help="Optional corpus spec (e.g. model:qwen3.5-4b) for ground-truth expected tool/knowledge metadata.")
+    p_slp.add_argument("--corpora-dir", default="", help="Optional custom root path for layered disk corpora.")
+    p_slp.add_argument("--summary", default="", help="Optional beats_summary.json to load weakness_audit (router gravity wells).")
+    p_slp.add_argument("--include-healthy-l1", action="store_true", help="Include healthy L1 episodes in exported bundle.")
+    p_slp.add_argument("--include-unconstrained", action="store_true", help="Include unconstrained loop probes in exported bundle.")
 
     return ap
 
@@ -203,6 +219,32 @@ def main(argv: list[str] | None = None) -> int:
                 f"  Head[{hname:13s}]: AUROC={hcfg.get('auroc_loocv')} | Brier={hcfg.get('brier_loocv')} | "
                 f"Gini^2={hcfg.get('gini2')} | l2={hcfg.get('best_l2')} | tau={hcfg.get('tau_conformal')}"
             )
+        return 0
+
+    if args.command == "export-sleep":
+        rows = load_jsonl_rows(args.telemetry_jsonl)
+        cases_by_id: dict[str, dict[str, object]] = {}
+        if args.corpus:
+            _, corpus_cases = resolve_corpus(
+                args.corpus,
+                profile="all",
+                corpora_dir=args.corpora_dir or None,
+            )
+            cases_by_id = {str(c["id"]): c for c in corpus_cases if isinstance(c, dict) and c.get("id")}
+        weakness_audit = None
+        if args.summary:
+            summary_obj = json.loads(Path(args.summary).read_text(encoding="utf-8"))
+            if isinstance(summary_obj, dict):
+                weakness_audit = summary_obj.get("weakness_audit")
+        manifest = export_sleep_bundle(
+            rows,
+            Path(args.out_dir),
+            cases_by_id=cases_by_id,
+            weakness_audit=weakness_audit,
+            include_healthy_l1=bool(args.include_healthy_l1),
+            include_unconstrained=bool(args.include_unconstrained),
+        )
+        print(json.dumps(_sanitize_json(manifest), indent=2, ensure_ascii=False))
         return 0
 
     ap.print_help()

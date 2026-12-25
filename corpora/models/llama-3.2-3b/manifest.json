@@ -1,0 +1,25 @@
+{
+  "id": "model:llama-3.2-3b",
+  "name": "Llama-3.2-3B-Instruct Diagnostic Profile",
+  "layer": "model",
+  "version": "1.1.0",
+  "model_target": "meta-llama/Llama-3.2-3B-Instruct",
+  "description": "Compact 3B BEATS diagnostic profile for Llama-3.2-3B-Instruct targeting chatter-free JSON prose, Python stdlib OOD abstention, repetitive list termination, and concise logic traps.",
+  "extends": [
+    "default",
+    "domain:ops_20tools_en"
+  ],
+  "cases_file": "model_cases.json",
+  "overrides_file": "overrides.json",
+  "profiles": {
+    "quick": {
+      "description": "Fast 3B smoke slice across concise JSON prose, OOD refusal, ops tools, and short logic."
+    },
+    "full": {
+      "description": "Complete BEATS diagnostic suite for Llama-3.2-3B-Instruct."
+    },
+    "stress": {
+      "description": "High-pressure 3B stress slice targeting list repetition loops, stdlib OOD fabrications, and reasoning limits."
+    }
+  }
+}

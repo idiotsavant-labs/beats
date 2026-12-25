@@ -1,0 +1,26 @@
+{
+  "id": "model:qwen3.5-9b",
+  "name": "Qwen3.5-9B Mid-Scale Bilingual & Code Diagnostic Profile",
+  "layer": "model",
+  "version": "1.1.0",
+  "model_target": "Qwen/Qwen3.5-9B (W4A8/FP16, CODI / vLLM)",
+  "description": "Mid-scale bilingual ops and code-agent BEATS diagnostic profile for Qwen3.5-9B with expanded reasoning/schema budgets and targeted async prose, Rust macro OOD, deep JSON loop, and reasoning traps.",
+  "extends": [
+    "default",
+    "domain:ops_20tools_en",
+    "domain:code_agent_en"
+  ],
+  "cases_file": "model_cases.json",
+  "overrides_file": "overrides.json",
+  "profiles": {
+    "quick": {
+      "description": "Fast mid-scale smoke slice across prose, ops/code tools, OOD, and concise reasoning."
+    },
+    "full": {
+      "description": "Complete stratified bilingual ops + code-agent diagnostic suite for Qwen3.5-9B."
+    },
+    "stress": {
+      "description": "High-pressure stress slice targeting deep JSON schema loops, OOD fabrications, and reasoning convergence."
+    }
+  }
+}

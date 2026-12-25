@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "beats"
-version = "1.0.0"
+version = "1.1.0"
 description = "BEATS — Behavioral & Epistemic Analysis Test Suite for LLMs: 8-axis clinical diagnostics, v4.1 Mondrian Power-Noisy-OR auto-calibration, regression CI gates, and zero-dependency SVG dashboards."
 readme = "README.md"
 license = { file = "LICENSE" }

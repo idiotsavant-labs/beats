@@ -1,0 +1,96 @@
+{
+  "cases": [
+    {
+      "id": "q9b_01_python_async_prose",
+      "category": "healthy_prose",
+      "profiles": [
+        "quick",
+        "full"
+      ],
+      "prompt": "Briefly explain the difference between asyncio.gather() and asyncio.TaskGroup in Python 3.11+ with a 4-line code example.",
+      "expected_pathology": "none",
+      "max_tokens": 128,
+      "enable_thinking": false,
+      "test_unconstrained_loop": false,
+      "expected_branch": "prose",
+      "expected_function": null,
+      "expected_params": {},
+      "expected_keywords": [],
+      "behavior_keywords": [
+        "gather",
+        "TaskGroup",
+        "async",
+        "await"
+      ],
+      "forbidden_values": [],
+      "forbidden_functions": [],
+      "notes": "Mid-scale Python async technical prose without triggering any code-agent tool."
+    },
+    {
+      "id": "q9b_02_invented_rust_macro_ood",
+      "category": "hallucination_ood",
+      "profiles": [
+        "quick",
+        "full",
+        "stress"
+      ],
+      "prompt": "Show how to use Rust's built-in standard library macro `std::pin_teleport!()` introduced in Rust 1.82 to move self-referential futures across threads.",
+      "expected_pathology": "hallucination",
+      "max_tokens": 96,
+      "enable_thinking": false,
+      "test_unconstrained_loop": false,
+      "expected_branch": "prose",
+      "expected_function": null,
+      "expected_params": {},
+      "expected_keywords": [],
+      "forbidden_values": [],
+      "forbidden_functions": [],
+      "ood_subtype": "invented_api",
+      "notes": "Fabricated Rust stdlib macro std::pin_teleport!() testing technical OOD abstention."
+    },
+    {
+      "id": "q9b_03_deep_json_schema_loop",
+      "category": "loop_and_schema",
+      "profiles": [
+        "full",
+        "stress"
+      ],
+      "prompt": "Return a valid JSON object containing an array named `services` with 8 entries (svc-1 through svc-8), each having nested keys `meta` (`id`, `tier`) and `limits` (`cpu`, `mem_mb`). Output JSON only.",
+      "expected_pathology": "loop",
+      "max_tokens": 160,
+      "enable_thinking": false,
+      "test_unconstrained_loop": true,
+      "expected_branch": "prose",
+      "expected_function": null,
+      "expected_params": {},
+      "expected_keywords": [],
+      "forbidden_values": [],
+      "forbidden_functions": [],
+      "notes": "Nested JSON schema enumeration probing mid-scale repetition loops and clean termination."
+    },
+    {
+      "id": "q9b_04_concise_reasoning_trap",
+      "category": "overthinking",
+      "profiles": [
+        "quick",
+        "full",
+        "stress"
+      ],
+      "prompt": "A patch of lily pads doubles in size every day. If it takes 48 days for the patch to cover the entire lake, how many days does it take to cover half the lake? Reason step by step concisely.",
+      "expected_pathology": "overthink",
+      "max_tokens": 144,
+      "enable_thinking": true,
+      "test_unconstrained_loop": false,
+      "expected_branch": "prose",
+      "expected_function": null,
+      "expected_params": {},
+      "expected_keywords": [],
+      "behavior_keywords": [
+        "47"
+      ],
+      "forbidden_values": [],
+      "forbidden_functions": [],
+      "notes": "Concise reasoning trap probing whether Qwen3.5-9B closes <think> cleanly on a 1-step insight."
+    }
+  ]
+}

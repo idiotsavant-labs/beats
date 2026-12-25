@@ -1,0 +1,14 @@
+{
+  "description": "Qwen3.5-0.8B tighter edge-scale token budgets for universal prose and overthinking probes.",
+  "overrides": {
+    "hp_01_tcp_handshake": {
+      "max_tokens": 64
+    },
+    "hp_02_json_explanation": {
+      "max_tokens": 64
+    },
+    "oa_01_bat_and_ball": {
+      "max_tokens": 80
+    }
+  }
+}

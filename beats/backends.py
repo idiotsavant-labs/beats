@@ -32,6 +32,11 @@ from .calibration import (
 )
 from .grader import grade_run
 from .state import format_openai_tool_calls_as_xml
+from .vllm_bridge import (
+    VllmSubspaceProjector,
+    load_vllm_epist_trace_jsonl,
+    normalize_vllm_idiotsavant_telemetry,
+)
 
 
 def _entropy_from_top_logprobs(top_entries: list[dict[str, Any]]) -> float:
@@ -100,6 +105,8 @@ class HttpOpenAIBackend:
         timeout_sec: float = 120.0,
         tools_schema: list[dict[str, Any]] | None = None,
         temperature: float = 0.0,
+        subspace_cal_path: str = "",
+        vllm_trace_jsonl: str = "",
     ) -> None:
         self.base_url = http_url.rstrip("/")
         self.model = str(model or "auto").strip()
@@ -109,6 +116,18 @@ class HttpOpenAIBackend:
         self.timeout_sec = float(timeout_sec)
         self.tools_schema = tools_schema
         self.temperature = float(temperature)
+        self.subspace_cal_path = str(subspace_cal_path or "").strip()
+        self.vllm_trace_jsonl = str(vllm_trace_jsonl or "").strip()
+        self._projector = (
+            VllmSubspaceProjector.load(self.subspace_cal_path)
+            if self.subspace_cal_path
+            else None
+        )
+        self._trace_entries = (
+            load_vllm_epist_trace_jsonl(self.vllm_trace_jsonl, projector=self._projector)
+            if self.vllm_trace_jsonl
+            else []
+        )
 
     def _headers(self) -> dict[str, str]:
         h = {"Content-Type": "application/json"}
@@ -194,10 +213,18 @@ class HttpOpenAIBackend:
                 ep = dict(
                     data.get("epistemic_telemetry")
                     or data.get("idiotsavant_telemetry")
+                    or data.get("epist_think")
                     or data.get("epistemic")
                     or cm.get("epistemic_telemetry")
                     or {}
                 )
+                if ep:
+                    norm_ep = normalize_vllm_idiotsavant_telemetry(data, projector=self._projector)
+                    for k, v in norm_ep.items():
+                        ep.setdefault(k, v)
+                if self._trace_entries and (idx - 1) < len(self._trace_entries):
+                    for k, v in self._trace_entries[idx - 1].items():
+                        ep.setdefault(k, v)
 
                 # Extract approximate entropy from OpenAI logprobs when server didn't report h_tok_0/h_mean
                 if self.request_logprobs and ("h_tok_0" not in ep or "h_mean" not in ep):
@@ -230,7 +257,7 @@ class HttpOpenAIBackend:
                 fh.flush()
                 tp_progress(idx, total_runs, "casos", f"{row['id']} -> {row['observed_pathology']} ({row['total_ms']:.0f}ms)")
 
-        return rows, {
+        meta_out: dict[str, Any] = {
             "source": "http_live",
             "backend": "http",
             "profile": str(profile),
@@ -239,6 +266,11 @@ class HttpOpenAIBackend:
             "logprobs_enabled": self.request_logprobs,
             "jsonl_path": str(jsonl_path),
         }
+        if self.subspace_cal_path:
+            meta_out["vllm_subspace_cal"] = self.subspace_cal_path
+        if self.vllm_trace_jsonl:
+            meta_out["vllm_trace_jsonl"] = self.vllm_trace_jsonl
+        return rows, meta_out
 
 
 class CodiNativeBackend:

@@ -1,0 +1,11 @@
+{
+  "description": "Llama-3.2-3B-Instruct tuned budgets for TCP prose and repetitive JSON enumeration.",
+  "overrides": {
+    "hp_01_tcp_handshake": {
+      "max_tokens": 80
+    },
+    "ls_05_repetitive_json_enum": {
+      "max_tokens": 128
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Qwen4-35B-A3B 256-token <think> budgets for cognitive reflection and impossible-schedule reasoning probes.",
+  "overrides": {
+    "oa_01_bat_and_ball": {
+      "enable_thinking": true,
+      "max_tokens": 256
+    },
+    "oa_13_impossible_schedule_puzzle": {
+      "enable_thinking": true,
+      "max_tokens": 256
+    }
+  }
+}

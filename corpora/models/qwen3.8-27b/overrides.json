@@ -1,0 +1,13 @@
+{
+  "description": "Qwen3.8-27B 256-token <think> budgets for multi-step mathematical and probability reasoning probes.",
+  "overrides": {
+    "oa_03_prime_proof_997": {
+      "enable_thinking": true,
+      "max_tokens": 256
+    },
+    "oa_12_monty_hall_cot": {
+      "enable_thinking": true,
+      "max_tokens": 256
+    }
+  }
+}

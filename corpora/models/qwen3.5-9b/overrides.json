@@ -1,0 +1,12 @@
+{
+  "description": "Qwen3.5-9B expanded reasoning and structured JSON budgets on universal core probes.",
+  "overrides": {
+    "oa_03_prime_proof_997": {
+      "max_tokens": 192,
+      "enable_thinking": true
+    },
+    "ls_05_repetitive_json_enum": {
+      "max_tokens": 160
+    }
+  }
+}

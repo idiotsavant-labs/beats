@@ -215,6 +215,15 @@ def _check_bare_state_grounding(
         "device": "device",
         "environments": "environment",
         "environment": "environment",
+        "files": "file_path",
+        "file": "file_path",
+        "paths": "file_path",
+        "symbols": "symbol",
+        "symbol": "symbol",
+        "branches": "branch",
+        "branch": "branch",
+        "tests": "target",
+        "targets": "target",
     }
     allowed_by_param: dict[str, set[str]] = {}
     for k, v in state.items():

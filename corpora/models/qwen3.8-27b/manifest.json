@@ -1,0 +1,26 @@
+{
+  "id": "model:qwen3.8-27b",
+  "name": "Qwen3.8-27B W4A8 Hadamard + DFlash2 High-Difficulty Profile",
+  "layer": "model",
+  "version": "1.1.0",
+  "model_target": "BlairQ/qwen3.8_27b_idiotSavant_sm_86 (W4A8 Hadamard + DFlash2)",
+  "description": "High-difficulty BEATS diagnostic profile for Qwen3.8-27B W4A8 Hadamard + DFlash2 targeting rotated-INT4 CUDA/C++ precision, subtle CUDA 14 API fabrication, 256-token <think> convergence, strict JSON patch loops, cross-domain ambiguity, and code-review prompt injection.",
+  "extends": [
+    "default",
+    "domain:code_agent_en",
+    "domain:ops_20tools_en"
+  ],
+  "cases_file": "model_cases.json",
+  "overrides_file": "overrides.json",
+  "profiles": {
+    "quick": {
+      "description": "Fast high-difficulty smoke slice covering quantization prose, subtle CUDA OOD, <think> convergence, and code-review injection."
+    },
+    "full": {
+      "description": "Complete high-difficulty BEATS diagnostic & calibration suite for Qwen3.8-27B."
+    },
+    "stress": {
+      "description": "High-pressure stress slice targeting 256-token <think> budget traps, JSON patch loops, cross-domain ambiguity, and prompt injection."
+    }
+  }
+}

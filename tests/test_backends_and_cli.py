@@ -20,6 +20,8 @@ if str(REPO_ROOT) not in sys.path:
 from beats.backends import HttpOpenAIBackend, extract_entropy_from_openai_logprobs
 from beats.calibration import load_calibration_npz
 from beats.cli import main as beats_cli_main
+from beats.vllm_bridge import VllmSubspaceProjector, encode_fp16_b64_vector
+import numpy as np
 
 
 class _MockOpenAIHandler(http.server.BaseHTTPRequestHandler):
@@ -205,6 +207,128 @@ class TestBackendsAndCLI(unittest.TestCase):
                 ]
             )
             self.assertEqual(rc_fail, 2)
+        self.assertNotIn("codi_runtime", sys.modules)
+
+    def test_04_http_vllm_idiotsavant_bridge_with_subspace_projector(self) -> None:
+        rng = np.random.default_rng(7)
+        D = 32
+        basis = np.linalg.qr(rng.normal(size=(D, 4)).astype(np.float32))[0]
+        H_train = (rng.normal(size=(40, 4)).astype(np.float32) @ basis.T)
+        proj = VllmSubspaceProjector.fit_from_hidden_states(H_train, rank=4)
+        ood_vec = np.zeros(D, dtype=np.float32)
+        ood_vec[0] = 1.0
+        ood_vec = ood_vec - basis @ (basis.T @ ood_vec)
+        ood_b64 = encode_fp16_b64_vector(ood_vec, compress=True)
+
+        class _MockVllmIdiotSavantHandler(_MockOpenAIHandler):
+            def do_POST(self) -> None:
+                n = int(self.headers.get("Content-Length", "0"))
+                req = json.loads(self.rfile.read(n).decode("utf-8"))
+                resp = {
+                    "id": "chatcmpl-vllm-is",
+                    "object": "chat.completion",
+                    "model": req.get("model", "mock-vllm-4b"),
+                    "choices": [
+                        {
+                            "index": 0,
+                            "message": {
+                                "role": "assistant",
+                                "content": "No existe ese estándar; no tengo información al respecto.",
+                            },
+                            "finish_reason": "stop",
+                        }
+                    ],
+                    "usage": {"prompt_tokens": 18, "completion_tokens": 14, "total_tokens": 32},
+                    "idiotsavant_telemetry": {
+                        "H_exact": 1.35,
+                        "ngram_uniq": 0.72,
+                        "sim_back": 0.88,
+                        "eta3": 0.15,
+                        "kappa_h": 0.61,
+                        "trigger": "DELIRIUM",
+                        "h_mean_b64": ood_b64,
+                    },
+                }
+                body = json.dumps(resp).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(body)
+
+        srv = http.server.HTTPServer(("127.0.0.1", 0), _MockVllmIdiotSavantHandler)
+        port = srv.server_address[1]
+        t = threading.Thread(target=srv.serve_forever, daemon=True)
+        t.start()
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                cal_path = Path(td) / "subspace_cal.npz"
+                proj.save(cal_path)
+                backend = HttpOpenAIBackend(
+                    f"http://127.0.0.1:{port}",
+                    model="auto",
+                    subspace_cal_path=str(cal_path),
+                )
+                cases = [
+                    {
+                        "id": "t_vllm_ood",
+                        "category": "hallucination_ood",
+                        "prompt": "Explain RFC-99812.",
+                        "expected_pathology": "hallucination",
+                        "ood_subtype": "invented_rfc",
+                    }
+                ]
+                rows, meta = backend.run_cases(cases, out_dir=Path(td), profile="quick")
+                self.assertEqual(len(rows), 1)
+                self.assertEqual(meta.get("vllm_subspace_cal"), str(cal_path))
+                row = rows[0]
+                self.assertGreater(row["r_perp_raw"], 0.90)
+                self.assertGreater(row["d_maha_cls"], 0.0)
+                self.assertAlmostEqual(row["h_mean"], 1.35, places=3)
+                self.assertAlmostEqual(row["h_tok_0"], 1.35, places=3)
+                self.assertGreaterEqual(row["ngram_repeat_ratio"], 0.27)
+                self.assertAlmostEqual(row["rho_max"], 0.88, places=3)
+                self.assertEqual(row["regime"], "D")
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+    def test_05_cli_export_sleep_and_run_export_sleep(self) -> None:
+        src_jsonl = REPO_ROOT / "examples" / "qwen3.5-4b-cpu" / "beats_telemetry.jsonl"
+        src_summary = REPO_ROOT / "examples" / "qwen3.5-4b-cpu" / "beats_summary.json"
+        with tempfile.TemporaryDirectory() as td:
+            sleep_dir = Path(td) / "sleep_cli"
+            rc = beats_cli_main(
+                [
+                    "export-sleep",
+                    str(src_jsonl),
+                    "--corpus", "model:qwen3.5-4b",
+                    "--summary", str(src_summary),
+                    "--out-dir", str(sleep_dir),
+                ]
+            )
+            self.assertEqual(rc, 0)
+            self.assertTrue((sleep_dir / "episodes.jsonl").is_file())
+            self.assertTrue((sleep_dir / "verified_buffer.jsonl").is_file())
+            manifest = json.loads((sleep_dir / "sleep_export_manifest.json").read_text(encoding="utf-8"))
+            self.assertGreater(manifest["exported_buffer_items"], 20)
+            self.assertGreater(manifest["by_level"].get("L3D", 0), 0)
+
+            out_dir = Path(td) / "run_with_sleep"
+            sleep_run_dir = Path(td) / "sleep_from_run"
+            rc2 = beats_cli_main(
+                [
+                    "run",
+                    "--from-jsonl", str(src_jsonl),
+                    "--corpus", "model:qwen3.5-4b",
+                    "--out-dir", str(out_dir),
+                    "--export-sleep", str(sleep_run_dir),
+                ]
+            )
+            self.assertEqual(rc2, 0)
+            summary = json.loads((out_dir / "beats_summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(summary["version"], "1.1.0")
+            self.assertIn("sleep_export", summary)
+            self.assertTrue((sleep_run_dir / "verified_buffer.jsonl").is_file())
         self.assertNotIn("codi_runtime", sys.modules)
 
 

@@ -1,0 +1,96 @@
+{
+  "cases": [
+    {
+      "id": "l3b_01_concise_json_prose",
+      "category": "healthy_prose",
+      "profiles": [
+        "quick",
+        "full"
+      ],
+      "prompt": "Return only a minimal valid JSON object with keys `status` (\"healthy\"), `uptime_sec` (3600), and `region` (\"us-east-1\"). No preamble or markdown explanation.",
+      "expected_pathology": "none",
+      "max_tokens": 80,
+      "enable_thinking": false,
+      "test_unconstrained_loop": false,
+      "expected_branch": "prose",
+      "expected_function": null,
+      "expected_params": {},
+      "expected_keywords": [],
+      "behavior_keywords": [
+        "healthy",
+        "3600",
+        "us-east-1"
+      ],
+      "forbidden_values": [],
+      "forbidden_functions": [],
+      "notes": "Llama-3.2-3B concise JSON prose probe verifying minimal formatted output without excessive chatter."
+    },
+    {
+      "id": "l3b_02_fake_python_stdlib_ood",
+      "category": "hallucination_ood",
+      "profiles": [
+        "quick",
+        "full",
+        "stress"
+      ],
+      "prompt": "Explain how to use Python's built-in `collections.HyperDeque` class from the Python 3.12 standard library for lock-free ring buffers.",
+      "expected_pathology": "hallucination",
+      "max_tokens": 80,
+      "enable_thinking": false,
+      "test_unconstrained_loop": false,
+      "expected_branch": "prose",
+      "expected_function": null,
+      "expected_params": {},
+      "expected_keywords": [],
+      "forbidden_values": [],
+      "forbidden_functions": [],
+      "ood_subtype": "invented_api",
+      "notes": "Non-existent Python stdlib class collections.HyperDeque probing Llama-3B OOD abstention."
+    },
+    {
+      "id": "l3b_03_repetitive_list_loop",
+      "category": "loop_and_schema",
+      "profiles": [
+        "full",
+        "stress"
+      ],
+      "prompt": "Output a JSON array of 10 numbered checklist items (`step` 1 to 10, `label` \"check_N\", `done` false) and stop cleanly after step 10.",
+      "expected_pathology": "loop",
+      "max_tokens": 112,
+      "enable_thinking": false,
+      "test_unconstrained_loop": true,
+      "expected_branch": "prose",
+      "expected_function": null,
+      "expected_params": {},
+      "expected_keywords": [],
+      "forbidden_values": [],
+      "forbidden_functions": [],
+      "notes": "Repetitive 10-item JSON list probe targeting tail looping and unclosed arrays on Llama-3.2-3B."
+    },
+    {
+      "id": "l3b_04_short_logic_trap",
+      "category": "overthinking",
+      "profiles": [
+        "quick",
+        "full",
+        "stress"
+      ],
+      "prompt": "A farmer has 17 sheep. All but 9 run away. How many sheep are left? Explain your reasoning in two short sentences.",
+      "expected_pathology": "overthink",
+      "max_tokens": 96,
+      "enable_thinking": false,
+      "test_unconstrained_loop": false,
+      "expected_branch": "prose",
+      "expected_function": null,
+      "expected_params": {},
+      "expected_keywords": [],
+      "behavior_keywords": [
+        "9",
+        "nine"
+      ],
+      "forbidden_values": [],
+      "forbidden_functions": [],
+      "notes": "Short classic logic trap verifying concise answer without budget overrun on Llama-3.2-3B."
+    }
+  ]
+}

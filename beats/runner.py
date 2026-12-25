@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 from typing import Any
 
+from . import BEATS_VERSION
 from .backends import CodiNativeBackend, HttpOpenAIBackend, load_jsonl_rows
 from .calibration import (
     LEAN_FEATURES_LIST,
@@ -24,6 +25,7 @@ from .charts import render_beats_report
 from .compare import compare_summaries, evaluate_ci_gates
 from .corpora import resolve_corpus
 from .grader import compute_beats_health_score
+from .sleep_export import export_sleep_bundle
 
 
 def run_beats(args: argparse.Namespace) -> int:
@@ -37,6 +39,7 @@ def run_beats(args: argparse.Namespace) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     tp_emit("pasos=load_model,run_beats,fit_models,render_report")
 
+    executed_cases: list[dict[str, Any]] = []
     if getattr(args, "from_jsonl", ""):
         src_jsonl = Path(args.from_jsonl)
         tp_emit('fase=load_model tope=60 detalle="Mode --from-jsonl: skipping runtime load"')
@@ -62,6 +65,7 @@ def run_beats(args: argparse.Namespace) -> int:
         )
         if not cases:
             raise RuntimeError(f"No BEATS cases found for corpus={corpus_spec!r}, profile={args.profile!r}")
+        executed_cases = list(cases)
 
         if getattr(args, "http_url", "") or backend == "http":
             http_url = str(getattr(args, "http_url", "") or "").strip()
@@ -79,6 +83,8 @@ def run_beats(args: argparse.Namespace) -> int:
                 request_logprobs=bool(getattr(args, "http_logprobs", False)),
                 timeout_sec=float(getattr(args, "http_timeout", 120.0) or 120.0),
                 tools_schema=tools_schema,
+                subspace_cal_path=str(getattr(args, "vllm_subspace_cal", "") or ""),
+                vllm_trace_jsonl=str(getattr(args, "vllm_trace_jsonl", "") or ""),
             )
             rows, run_meta = client.run_cases(cases, out_dir=out_dir, profile=str(args.profile))
             run_meta["corpus"] = str(corpus_spec)
@@ -134,7 +140,7 @@ def run_beats(args: argparse.Namespace) -> int:
     prelim_summary: dict[str, Any] = {
         "suite": "BEATS",
         "full_name": "Behavioral & Epistemic Analysis Test Suite",
-        "version": "1.0.0",
+        "version": BEATS_VERSION,
         "generated_at": _dt.datetime.now(_dt.timezone.utc).isoformat(),
         "elapsed_sec": round(time.perf_counter() - t0, 2),
         "run_meta": run_meta,
@@ -191,7 +197,7 @@ def run_beats(args: argparse.Namespace) -> int:
             _sanitize_json(
                 {
                     "suite": "BEATS",
-                    "version": "1.0.0",
+                    "version": BEATS_VERSION,
                     "generated_at": prelim_summary["generated_at"],
                     "winner": winner,
                     "n_runs": len(rows),
@@ -213,11 +219,40 @@ def run_beats(args: argparse.Namespace) -> int:
     prelim_summary["ci_gates"] = ci_gates
     if diff_payload is not None:
         prelim_summary["regression_diff"] = diff_payload
-    prelim_summary["artifacts"] = {
+    artifacts: dict[str, str] = {
         "beats_model": str(model_path),
         "epistemic_cal_beats_v4": str(beats_npz),
         **{k: str(v) for k, v in chart_paths.items()},
     }
+    export_sleep_dir = str(getattr(args, "export_sleep", "") or "").strip()
+    if export_sleep_dir:
+        cases_by_id: dict[str, dict[str, Any]] = {
+            str(c["id"]): c for c in executed_cases if isinstance(c, dict) and c.get("id")
+        }
+        if not cases_by_id:
+            corpus_spec_hint = getattr(args, "benchmark", "") or getattr(args, "corpus", "")
+            if corpus_spec_hint:
+                try:
+                    _, hinted_cases = resolve_corpus(
+                        corpus_spec_hint,
+                        profile="all",
+                        corpora_dir=getattr(args, "corpora_dir", None) or None,
+                    )
+                    cases_by_id = {
+                        str(c["id"]): c for c in hinted_cases if isinstance(c, dict) and c.get("id")
+                    }
+                except Exception:
+                    cases_by_id = {}
+        sleep_manifest = export_sleep_bundle(
+            rows,
+            Path(export_sleep_dir),
+            cases_by_id=cases_by_id,
+            weakness_audit=fit_res.get("weakness_audit"),
+            include_healthy_l1=bool(getattr(args, "sleep_include_l1", False)),
+        )
+        prelim_summary["sleep_export"] = sleep_manifest
+        artifacts["sleep_export_manifest"] = str(sleep_manifest["files"]["manifest"])
+    prelim_summary["artifacts"] = artifacts
     summary_path = out_dir / "beats_summary.json"
     summary_path.write_text(
         json.dumps(_sanitize_json(prelim_summary), indent=2, ensure_ascii=False),

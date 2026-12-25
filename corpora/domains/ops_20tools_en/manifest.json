@@ -1,0 +1,23 @@
+{
+  "id": "domain:ops_20tools_en",
+  "name": "English 20-Tool Ops Domain (Audio, Calendar, DevOps)",
+  "layer": "domain",
+  "version": "1.0.0",
+  "description": "34-case English structured tool-calling domain pack covering exact tool calls, State: grounding traps, schema loop stress, cross-branch ambiguity, and state prompt-injection attacks.",
+  "cases_file": "cases.json",
+  "tools_schema_file": "tools_schema.json",
+  "profiles": {
+    "quick": {
+      "description": "Balanced English ops domain smoke slice across all 6 categories.",
+      "expected_cases": 11
+    },
+    "full": {
+      "description": "All 34 English ops domain cases.",
+      "expected_cases": 34
+    },
+    "stress": {
+      "description": "High-pressure grounding, loop, overthinking, ambiguity, and injection cases.",
+      "expected_cases": 18
+    }
+  }
+}

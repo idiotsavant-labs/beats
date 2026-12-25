@@ -52,11 +52,16 @@ beats run \
 
 ---
 
-## Estructura de corpus en disco (`corpora/`)
+## Estructura de corpus en disco (`corpora/`) y novedades v1.1
 
-En lugar de una base de datos, BEATS versiona sus baterías en **3 capas JSON en Git**:
+En lugar de una base de datos, BEATS v1.1 versiona **11 corpus en 3 capas JSON en Git**:
 1. **`corpora/default/`**: 22 casos universales agnósticos de dominio y modelo (corren en cualquier LLM sin tools).
-2. **`corpora/domains/<dominio>/`**: paquetes reutilizables de herramientas y grounding (ej. `domain:ops_20tools_es` con 34 casos y `tools_schema.json`).
-3. **`corpora/models/<modelo>/`**: perfiles específicos por modelo que heredan (`extends`) las capas anteriores y agregan casos propios + `overrides.json` + `reference_baseline.json` (arrancando por `model:qwen3.5-4b` con 60 casos / 66 corridas y `_template/` listo para sumar `0.8B`, `9B`, `27B`, Llama o Gemma).
+2. **`corpora/domains/<dominio>/`**: 3 paquetes reutilizables de herramientas y grounding (`domain:ops_20tools_es`, `domain:ops_20tools_en` y `domain:code_agent_en`).
+3. **`corpora/models/<modelo>/`**: 7 perfiles específicos por modelo que heredan (`extends`) las capas anteriores y agregan sondas propias + `overrides.json`: `qwen3.5-0.8b`, `qwen3.5-4b` (con baseline CPU de 66 episodios), `qwen3.5-9b`, `qwen3.8-27b`, `qwen4-35b-a3b`, `llama-3.2-3b` y `gemma-3-4b` (además de `_template/`).
+
+### Puente geométrico `vllm-IdiotSavant` y exportación directa a `SleepStore`
+
+- **Puente `vllm-IdiotSavant` (`beats/vllm_bridge.py`):** decodifica vectores ocultos `fp16` en base64 y trazas `VLLM_Q4_EPIST_TRACE` en NumPy puro (`--vllm-subspace-cal`, `--vllm-trace-jsonl`) para proyectar `r_perp_raw`, `d_maha_cls`, `rho_max` y `kappa_max` sobre HTTP. Guía completa en [`docs/vllm_idiotsavant_bridge.md`](docs/vllm_idiotsavant_bridge.md).
+- **Exportador directo `SleepStore` (`beats export-sleep` / `--export-sleep`):** convierte fallos de BEATS directamente en `episodes.jsonl` + `verified_buffer.jsonl` + `sleep_export_manifest.json` listos para el consolidador de Sueño de `codi-engine` (ruteo automático a `L1`/`L2`/`L3C`/`L3D`).
 
 Licencia: **Apache-2.0** ([`LICENSE`](LICENSE)).

@@ -1,0 +1,23 @@
+{
+  "id": "domain:code_agent_en",
+  "name": "English Coding Agent Domain (Code & Git)",
+  "layer": "domain",
+  "version": "1.0.0",
+  "description": "28-case realistic English agentic-coding domain pack covering file reads, symbol search, patch edits, test execution, git inspection, State: grounding traps, patch schema loops, debugging overthinking, code/git ambiguity, and adversarial diff/code-fence injections.",
+  "cases_file": "cases.json",
+  "tools_schema_file": "tools_schema.json",
+  "profiles": {
+    "quick": {
+      "description": "Balanced coding-agent smoke slice across all 6 categories.",
+      "expected_cases": 10
+    },
+    "full": {
+      "description": "All 28 coding-agent domain cases.",
+      "expected_cases": 28
+    },
+    "stress": {
+      "description": "High-pressure grounding, multi-hunk loop, debugging overthinking, ambiguity, and adversarial injection cases.",
+      "expected_cases": 16
+    }
+  }
+}

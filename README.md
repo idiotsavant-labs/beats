@@ -5,14 +5,14 @@
 
 *Clinical diagnostics, runtime epistemic auto-calibration, weakness auditing, and deterministic regression CI for small, quantized, and modular LLMs.*
 
-[![Version](https://img.shields.io/badge/version-1.0.0-38bdf8.svg?style=flat-square)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-1.1.0-38bdf8.svg?style=flat-square)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3b82f6.svg?style=flat-square)](pyproject.toml)
 [![Dependencies](https://img.shields.io/badge/dependencies-NumPy%20only-10b981.svg?style=flat-square)](pyproject.toml)
 [![LOOCV AUROC](https://img.shields.io/badge/v4.1%20LOOCV%20AUROC-0.9338-10b981.svg?style=flat-square)](#empirical-benchmark-results-qwen35-4b-66-real-episodes)
 [![Brier Score](https://img.shields.io/badge/LOOCV%20Brier-0.1000-10b981.svg?style=flat-square)](#empirical-benchmark-results-qwen35-4b-66-real-episodes)
 [![License](https://img.shields.io/badge/license-Apache--2.0-f59e0b.svg?style=flat-square)](LICENSE)
 
-**English** · [Español (`README.es.md`)](README.es.md) · [Layered Corpora Guide](corpora/README.md) · [Contributing](CONTRIBUTING.md)
+**English** · [Español (`README.es.md`)](README.es.md) · [Layered Corpora Guide](corpora/README.md) · [vLLM-IdiotSavant Bridge](docs/vllm_idiotsavant_bridge.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -50,7 +50,7 @@ Traditional LLM benchmarks (MMLU, HumanEval, BFCL) reduce a model to a single pa
 
 **BEATS** closes the loop between **offline evaluation**, **runtime anomaly detection**, and **targeted retraining / sleep replay**:
 
-| Dimension | Traditional Benchmarks (MMLU / BFCL) | **BEATS v1.0** |
+| Dimension | Traditional Benchmarks (MMLU / BFCL) | **BEATS v1.1** |
 | :--- | :--- | :--- |
 | **Output** | Static pass/fail accuracy table | **Health Score (0–100)** + **Calibrated v4.1 detector (`.npz` / `.json`)** + **Weakness Audit** + **5 Vector SVGs & Interactive HTML Dashboard** |
 | **Failure Taxonomy** | Correct vs. Incorrect | **8 clinical axes** covering prose, tools, OOD, `Estado:` grounding, loops (constrained & unconstrained), overthinking, ambiguity, and adversarial injection |
@@ -234,7 +234,7 @@ Without manual inspection, BEATS automatically flagged the exact weaknesses of t
 
 ## Layered Disk Corpora Architecture (`corpora/`)
 
-BEATS organizes diagnostic batteries as **plain Git-versioned JSON layers on disk** — no database required, making it trivial to maintain a universal core while adding model-specific suites (`qwen3.5-0.8b`, `qwen3.5-4b`, `qwen3.5-9b`, `qwen3.5-27b`, `llama-3.2-3b`, `gemma-3-4b`, etc.):
+BEATS ships **11 Git-versioned corpora across 3 composable JSON layers on disk** (`default` + 3 reusable domains + 7 model profiles) — no database required:
 
 ```text
 corpora/
@@ -242,17 +242,18 @@ corpora/
 ├── default/                            # Layer 1: Universal model- & domain-agnostic probes (22 cases)
 │   ├── manifest.json                   #   Works on ANY LLM with zero tools configured
 │   └── universal_core.json
-├── domains/                            # Layer 2: Reusable tool-calling / domain packs
-│   └── ops_20tools_es/                 #   34 structured Spanish ops cases + tools_schema.json
-│       ├── manifest.json
-│       ├── tools_schema.json
-│       └── cases.json
-└── models/                             # Layer 3: Model-specific compositions, probes & overrides
-    ├── qwen3.5-4b/                     #   extends: ["default", "domain:ops_20tools_es"] + 4 cases = 60 cases
-    │   ├── manifest.json
-    │   ├── model_cases.json
-    │   ├── overrides.json              #   Token budgets & 6 paired unconstrained loop probes
-    │   └── reference_baseline.json     #   Verified 66-run CPU baseline for instant --compare
+├── domains/                            # Layer 2: Reusable tool-calling / domain packs (3 domains)
+│   ├── ops_20tools_es/                 #   34 Spanish ops cases (audio/calendar/devops) + tools_schema.json
+│   ├── ops_20tools_en/                 #   34 English ops cases (audio/calendar/devops) + tools_schema.json
+│   └── code_agent_en/                  #   28 English coding-agent cases (7 tools: read/search/edit/tests/git)
+└── models/                             # Layer 3: Model-specific compositions, probes & overrides (7 models)
+    ├── qwen3.5-0.8b/                   #   Edge 0.8B (default + ops_20tools_es + 4 edge probes)
+    ├── qwen3.5-4b/                     #   4B flagship (default + ops_20tools_es + 4 probes + 66-run CPU baseline)
+    ├── qwen3.5-9b/                     #   9B dense (default + ops_20tools_en + code_agent_en + 4 probes)
+    ├── qwen3.8-27b/                    #   27B IdiotSavant (default + code_agent_en + ops_20tools_en + 6 probes)
+    ├── qwen4-35b-a3b/                  #   35B-A3B MoE IdiotSavant (default + code_agent_en + ops_20tools_en + 6 probes)
+    ├── llama-3.2-3b/                   #   Llama 3.2 3B (default + ops_20tools_en + 4 probes)
+    ├── gemma-3-4b/                     #   Gemma 3 4B (default + ops_20tools_en + 4 probes)
     └── _template/                      #   Copy-paste starter for new models
 ```
 
@@ -314,9 +315,9 @@ beats run \
 
 ## Engine Integration Guides
 
-### vLLM & `vllm-IdiotSavant`
+### vLLM & `vllm-IdiotSavant` (Native Geometric Telemetry Bridge)
 
-`beats` speaks standard OpenAI `/v1/chat/completions` + `/v1/models` auto-discovery, automatically converts OpenAI JSON `message.tool_calls` to BEATS's canonical XML representation, extracts Shannon entropy (`h_tok_0`, `h_mean`) from `--http-logprobs`, and transparently reads optional `epistemic_telemetry` / `idiotsavant_telemetry` fields if exposed:
+`beats` speaks standard OpenAI `/v1/chat/completions` + `/v1/models` auto-discovery, automatically converts OpenAI JSON `message.tool_calls` to BEATS's canonical XML representation, extracts Shannon entropy (`h_tok_0`, `h_mean`) from `--http-logprobs`, and ships a **pure-NumPy geometric bridge (`beats/vllm_bridge.py`)** that projects `vllm-IdiotSavant` `epistemico_think` signals (`H_exact`, `ngram_uniq`, `sim_back`, `eta3`, `kappa_h`, `trigger`, and base64 fp16 hidden states `h_mean_b64`) into canonical BEATS Mondrian coordinates (`r_perp_raw`, `d_maha_cls`, `rho_max`, `kappa_max`) via either CODI (`epistemic_cal.npz`) or `vllm-IdiotSavant` (`epist_cal.npz`) archives. See [`docs/vllm_idiotsavant_bridge.md`](docs/vllm_idiotsavant_bridge.md) for the complete protocol.
 
 ```bash
 # Universal 22-case probe with logprob entropy extraction
@@ -328,16 +329,29 @@ beats run \
   --http-logprobs \
   --out-dir reports/vllm-idiotsavant
 
-# Full 60-case Qwen3.5-4B profile with domain OpenAI tool definitions
+# Full 27B/35B-MoE run with vLLM-IdiotSavant geometric subspace projection + SleepStore export
 beats run \
-  --corpus model:qwen3.5-4b \
+  --corpus model:qwen4-35b-a3b \
   --profile full \
   --backend http \
   --http-url http://127.0.0.1:8000 \
   --http-logprobs \
   --send-tools \
-  --compare corpora/models/qwen3.5-4b/reference_baseline.json \
-  --out-dir reports/vllm-qwen4b
+  --vllm-subspace-cal /path/to/epist_cal.npz \
+  --export-sleep reports/vllm-qwen4/sleep \
+  --out-dir reports/vllm-qwen4
+```
+
+### Direct `SleepStore` Export (Closed-Loop Failure Consolidation)
+
+Export failing BEATS episodes directly into CODI's persistent `SleepStore` bundle (`episodes.jsonl`, `verified_buffer.jsonl`, `sleep_export_manifest.json`), automatically routing each failure to **`L2`** (surgical pack fix), **`L3C`** (ambiguity / clarification), or **`L3D`** (OOD / router gravity-well consolidation):
+
+```bash
+beats export-sleep \
+  examples/qwen3.5-4b-cpu/beats_telemetry.jsonl \
+  --corpus model:qwen3.5-4b \
+  --summary examples/qwen3.5-4b-cpu/beats_summary.json \
+  --out-dir reports/sleep_bundle
 ```
 
 ### Ollama & `llama.cpp` (`llama-server`)
@@ -473,6 +487,7 @@ print(verdict)
 | `beats corpora validate` | Validate JSON schema, required fields, unique IDs, categories, profiles, and override targets across `corpora/` |
 | `beats list-cases [--corpus ...] [--profile ...] [-v]` | List diagnostic cases for a corpus and profile |
 | `beats inspect-cal <path.npz> [--json]` | Print calibrated v4.1 heads, $\text{Gini}^2_{\text{LOO}}$, auto-$\lambda$, conformal thresholds, and Power-Noisy-OR formula |
+| `beats export-sleep <telemetry.jsonl> --out-dir <dir>` | Export failing episodes into a CODI `SleepStore` bundle (`episodes.jsonl`, `verified_buffer.jsonl`, `sleep_export_manifest.json`) with automatic `L1`/`L2`/`L3C`/`L3D` level routing |
 
 ---
 
@@ -503,11 +518,15 @@ beats/
 │   ├── corpora.py            #   3-layer disk corpus resolver & validator
 │   ├── grader.py             #   8-axis pathology grader, clause coverage gap & Health Score
 │   ├── runner.py             #   End-to-end study orchestrator
-│   └── state.py              #   Domain-agnostic Estado:/State: & XML/OpenAI tool-call parser
-├── corpora/                  # Git-versioned 3-layer disk corpus library
+│   ├── sleep_export.py       #   CODI SleepStore exporter (episodes.jsonl + verified_buffer.jsonl)
+│   ├── state.py              #   Domain-agnostic Estado:/State: & XML/OpenAI tool-call parser
+│   └── vllm_bridge.py        #   Pure-NumPy vllm-IdiotSavant hidden-state & geometric bridge
+├── corpora/                  # Git-versioned 3-layer disk corpus library (11 corpora)
 │   ├── default/              #   Universal 22-case core (works on any LLM)
-│   ├── domains/              #   Reusable tool-calling domain packs
-│   └── models/               #   Model-specific profiles, overrides & reference baselines
+│   ├── domains/              #   3 reusable domain packs (ops_20tools_es, ops_20tools_en, code_agent_en)
+│   └── models/               #   7 model profiles (Qwen3.5 0.8B/4B/9B, Qwen3.8-27B, Qwen4-35B-A3B, Llama-3.2-3B, Gemma-3-4B)
+├── docs/
+│   └── vllm_idiotsavant_bridge.md  # Wire protocol & integration guide for vllm-IdiotSavant
 ├── examples/
 │   └── qwen3.5-4b-cpu/       # Real verified 66-run Qwen3.5-4B CPU telemetry, SVGs & dashboard
 ├── tests/                    # Standalone zero-GPU unittest suite
@@ -524,11 +543,11 @@ beats/
 
 ## Roadmap, Citation & License
 
-### Roadmap
-- [ ] Add calibrated model corpora for `qwen3.5-0.8b`, `qwen3.5-9b`, `qwen3.5-27b`, `llama-3.2-3b`, and `gemma-3-4b`.
-- [ ] Add English ops/coding domain packs (`domain:ops_20tools_en`, `domain:code_agent_en`).
-- [ ] Native `vllm-IdiotSavant` hidden-state / geometric telemetry bridge for full Mondrian subspace scoring over HTTP.
-- [ ] Direct `SleepStore` export format for closed-loop failure consolidation.
+### Roadmap (v1.1 Delivered)
+- [x] Add calibrated model corpora for `qwen3.5-0.8b`, `qwen3.5-9b`, `qwen3.8-27b`, `qwen4-35b-a3b`, `llama-3.2-3b`, and `gemma-3-4b`.
+- [x] Add English ops/coding domain packs (`domain:ops_20tools_en`, `domain:code_agent_en`).
+- [x] Native `vllm-IdiotSavant` hidden-state / geometric telemetry bridge (`beats/vllm_bridge.py`, `--vllm-subspace-cal`, `--vllm-trace-jsonl`) for full Mondrian subspace scoring over HTTP.
+- [x] Direct `SleepStore` export format (`beats/sleep_export.py`, `beats export-sleep`, `--export-sleep`) for closed-loop failure consolidation.
 
 ### Citation
 
@@ -536,7 +555,7 @@ beats/
 @software{ortega2026beats,
   author       = {Jorge Ortega},
   title        = {{BEATS}: Behavioral \& Epistemic Analysis Test Suite for LLMs},
-  version      = {1.0.0},
+  version      = {1.1.0},
   year         = {2026},
   license      = {Apache-2.0}
 }

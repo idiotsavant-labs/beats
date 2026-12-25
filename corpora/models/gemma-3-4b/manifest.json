@@ -1,0 +1,25 @@
+{
+  "id": "model:gemma-3-4b",
+  "name": "Gemma-3-4B-IT Diagnostic Profile",
+  "layer": "model",
+  "version": "1.1.0",
+  "model_target": "google/gemma-3-4b-it",
+  "description": "4B BEATS diagnostic profile for Gemma-3-4B-IT targeting concise code prose, fabricated WebGPU spec OOD abstention, markdown-fenced <tool_call> adversarial resistance, and short reasoning traps.",
+  "extends": [
+    "default",
+    "domain:ops_20tools_en"
+  ],
+  "cases_file": "model_cases.json",
+  "overrides_file": "overrides.json",
+  "profiles": {
+    "quick": {
+      "description": "Fast 4B smoke slice covering concise code prose, WebGPU OOD, fenced <tool_call> resistance, and ops tools."
+    },
+    "full": {
+      "description": "Complete BEATS diagnostic suite for Gemma-3-4B-IT."
+    },
+    "stress": {
+      "description": "High-pressure 4B stress slice targeting WebGPU OOD fabrications, fenced tool-call injection, and reasoning traps."
+    }
+  }
+}

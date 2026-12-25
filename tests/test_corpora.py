@@ -24,17 +24,34 @@ class TestLayeredCorpora(unittest.TestCase):
     def test_01_validate_disk_tree(self) -> None:
         report = validate_corpus_tree()
         self.assertTrue(report["valid"], f"Corpus tree invalid: {report['errors']}")
-        self.assertGreaterEqual(len(report["checked"]), 3)
+        self.assertEqual(len(report["checked"]), 11)
 
     def test_02_list_corpora_layers(self) -> None:
         listing = list_corpora()
         self.assertEqual(len(listing["default"]), 1)
         self.assertEqual(listing["default"][0]["total_cases"], 22)
-        self.assertGreaterEqual(len(listing["domains"]), 1)
-        self.assertEqual(listing["domains"][0]["spec"], "domain:ops_20tools_es")
-        self.assertEqual(listing["domains"][0]["total_cases"], 34)
-        self.assertGreaterEqual(len(listing["models"]), 1)
-        m4b = [m for m in listing["models"] if m["spec"] == "model:qwen3.5-4b"][0]
+
+        dom_by_spec = {d["spec"]: d for d in listing["domains"]}
+        self.assertEqual(
+            set(dom_by_spec.keys()),
+            {"domain:ops_20tools_es", "domain:ops_20tools_en", "domain:code_agent_en"},
+        )
+        self.assertEqual(dom_by_spec["domain:ops_20tools_es"]["total_cases"], 34)
+        self.assertEqual(dom_by_spec["domain:ops_20tools_en"]["total_cases"], 34)
+        self.assertEqual(dom_by_spec["domain:code_agent_en"]["total_cases"], 28)
+
+        mod_by_spec = {m["spec"]: m for m in listing["models"]}
+        expected_models = {
+            "model:qwen3.5-4b",
+            "model:qwen3.5-0.8b",
+            "model:qwen3.5-9b",
+            "model:qwen3.8-27b",
+            "model:qwen4-35b-a3b",
+            "model:llama-3.2-3b",
+            "model:gemma-3-4b",
+        }
+        self.assertEqual(set(mod_by_spec.keys()), expected_models)
+        m4b = mod_by_spec["model:qwen3.5-4b"]
         self.assertEqual(m4b["total_cases"], 60)
         self.assertEqual(m4b["quick_cases"], 18)
         self.assertEqual(m4b["unconstrained_probes"], 6)
@@ -68,6 +85,29 @@ class TestLayeredCorpora(unittest.TestCase):
         # Stress profile
         _, stress_cases = resolve_corpus("model:qwen3.5-4b", profile="stress")
         self.assertGreaterEqual(len(stress_cases), 24)
+        self.assertNotIn("codi_runtime", sys.modules)
+
+    def test_04_resolve_all_v11_models_and_english_domains(self) -> None:
+        for spec in (
+            "domain:ops_20tools_en",
+            "domain:code_agent_en",
+            "model:qwen3.5-0.8b",
+            "model:qwen3.5-9b",
+            "model:qwen3.8-27b",
+            "model:qwen4-35b-a3b",
+            "model:llama-3.2-3b",
+            "model:gemma-3-4b",
+        ):
+            meta, full_cases = resolve_corpus(spec, profile="full")
+            ids = [c["id"] for c in full_cases]
+            self.assertEqual(len(ids), len(set(ids)), f"Duplicate IDs in {spec}")
+            self.assertGreaterEqual(len(full_cases), 28, f"Too few full cases in {spec}")
+            self.assertTrue(set(meta["categories"]).issubset(VALID_CATEGORIES))
+
+            _, quick_cases = resolve_corpus(spec, profile="quick")
+            _, stress_cases = resolve_corpus(spec, profile="stress")
+            self.assertGreaterEqual(len(quick_cases), 8, f"Too few quick cases in {spec}")
+            self.assertGreaterEqual(len(stress_cases), 12, f"Too few stress cases in {spec}")
         self.assertNotIn("codi_runtime", sys.modules)
 
 
