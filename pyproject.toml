@@ -51,9 +51,9 @@ codi = []
 beats = "beats.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/blairq/beats"
-Documentation = "https://github.com/blairq/beats#readme"
-Issues = "https://github.com/blairq/beats/issues"
+Homepage = "https://github.com/idiotsavant-labs/beats"
+Documentation = "https://github.com/idiotsavant-labs/beats#readme"
+Issues = "https://github.com/idiotsavant-labs/beats/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]

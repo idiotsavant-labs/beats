@@ -273,7 +273,7 @@ See [`corpora/README.md`](corpora/README.md) for the step-by-step guide to contr
 ### Install (Single Runtime Dependency: `numpy`)
 
 ```bash
-git clone https://github.com/<your-org>/beats.git
+git clone https://github.com/idiotsavant-labs/beats.git
 cd beats
 pip install -e .
 ```

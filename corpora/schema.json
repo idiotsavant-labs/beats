@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://beats.idiotsavant.dev/schemas/corpus-v1.json",
+  "$id": "https://raw.githubusercontent.com/idiotsavant-labs/beats/main/corpora/schema.json",
   "title": "BEATS Layered Corpus & Case Schema v1.0",
   "description": "Schema for BEATS disk-based diagnostic corpora (`default/`, `domains/<name>/`, `models/<name>/`).",
   "type": "object",
